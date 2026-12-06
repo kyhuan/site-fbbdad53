@@ -107,33 +107,42 @@ a:hover { color: #F5F1E6; }
 .hero-tool { grid-area: tool; }
 .hero .lede { grid-area: lede; max-width: 38ch; color: var(--text-muted); margin: 0; align-self: start; }
 
+/* One visible boundary around the whole tool (card + CTA + countdown):
+   without it the controls read as loose blocks on the page, phone worst. */
+.tool-box {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px;
+}
 .seal-card {
-  background: var(--accent); color: var(--text); border-radius: var(--radius);
-  padding: 40px; box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  /* accent-deep, not accent: the big red card must not outweigh the copy
+     button (prominence = area x (contrast - 1)); white keeps AA on it. */
+  background: var(--accent-deep); color: #FFFFFF; border-radius: var(--radius);
+  padding: 32px; box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
   animation: seal .5s cubic-bezier(.3, 0, .2, 1);
 }
 @keyframes seal { from { transform: scale(.96); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 .seal-card .stamp { display: flex; align-items: center; gap: 16px; }
-/* The tool's one primary action: copy the whole answer. Solid accent fill. */
+/* The tool's one primary action: copy the whole answer. Solid cream fill —
+   the strongest block in the tool, above the seal card's quiet red. */
 .tool-cta {
   margin-top: 18px; width: 100%; min-height: 52px; padding: 12px 20px; border-radius: var(--radius-control);
-  border: none; background: var(--accent); color: var(--accent-ink);
+  border: none; background: var(--text); color: var(--background);
   font: inherit; font-size: 17px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
   transition: background .15s ease, transform .1s ease;
 }
-.tool-cta:hover { background: #D85245; }
-.tool-cta:active { background: var(--accent-deep); transform: translateY(1px); }
-.tool-cta.ok { background: var(--accent-deep); }
+.tool-cta:hover { background: #DDD7C2; }
+.tool-cta:active { background: var(--secondary); color: var(--secondary-ink); transform: translateY(1px); }
+.tool-cta.ok { background: var(--secondary); color: var(--secondary-ink); }
 .tool-cta:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
 .seal-card .coin {
   width: 64px; height: 64px; border: 3px solid var(--secondary-ink); border-radius: 50%;
   display: grid; place-items: center; font-family: var(--font-display); font-size: 22px;
   background: var(--secondary); color: var(--secondary-ink); flex: none;
 }
-.seal-card .year { font-size: 15px; letter-spacing: .05em; color: var(--accent-ink); }
+.seal-card .year { font-size: 15px; letter-spacing: .05em; }
 .seal-card .date { font-family: var(--font-display); font-size: 44px; line-height: 1.2; margin: 18px 0 6px; }
-.seal-card .lunar { font-size: 19px; color: var(--accent-ink); }
-.seal-card .days { margin-top: 14px; font-size: 22px; font-family: var(--font-display); color: var(--accent-ink); }
+.seal-card .lunar { font-size: 19px; }
+.seal-card .days { margin-top: 14px; font-size: 22px; font-family: var(--font-display); }
 
 .cd {
   margin-top: 24px; border: 2px solid var(--secondary); border-radius: 12px; padding: 14px 18px;
@@ -254,7 +263,8 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   .seal-card { padding: 28px; }
   .seal-card .stamp { flex-wrap: wrap; }
   .seal-card .stamp .year { flex: 1; min-width: 0; white-space: nowrap; }
-  .tool-cta { min-height: 48px; }
+  .tool-box { padding: 14px; }
+  .tool-cta { min-height: 52px; }
   .seal-card .date { font-size: 34px; }
   .cd .num { font-size: 30px; }
   .cols, .cols.flip { grid-template-columns: 1fr; gap: 24px; }
