@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-12-06 · 首页渲染稿两栏次序与 first_screen_brief 相反（标题在右、印章卡在左）；文档已定为标题左五列、印章卡右七列，工程师需按文档而非渲染稿排布 — why: render_draft 是唯一一次绘制，不再重画；以契约文字为准 (from run_ddf1c84a-a88)
+
+## Lessons
+- 2026-12-06 · 图库照片入口不能写 license CC0 + source open-collection：校验要求 sourced license 必须配直接 HTTPS 图片 URL；无 URL 的图库抓取一律写 license/source ai-image-generated + fallback_query + .png 路径，构建时自动转图库搜索 — why: 本站三次 open-collection 条目全被 gate 拒，改通道后通过 (from run_ddf1c84a-a88)

@@ -1,0 +1,902 @@
+{
+  "title": "圣诞节是几月几日？2026年倒计时、由来与祝福语",
+  "description": "打开即见2026年圣诞节：12月25日星期五，农历对照与距今天数实时倒计时，免注册免费。圣诞节的由来、习俗与可一键复制的圣诞祝福语都在同一页。",
+  "brandName": "圣诞节",
+  "domain": "site-fbbdad53.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "圣诞节是几月几日？2026年12月25日倒计时、由来与祝福语",
+    "description": "2026年圣诞节是12月25日，星期五，农历十一月十七。打开页面即见答案与逐秒倒计时，附圣诞节的由来、习俗与祝福语，无需登录，无任何上传。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "首页",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "fc2c6dcb0d3559a2bc3207048c2d7646ed396a1354018ee9efcd2b29790317aa",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:21fcd1727a3180d9ff219500fabbfc1cc1d55cc0abcdaecfc60987bdba1cd45f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "隐私政策｜圣诞节",
+    "description": "本站隐私政策：我们如何处理您查询圣诞节倒计时、圣诞节习俗与各国圣诞习俗时留在浏览器里的信息。",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "隐私政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "39e554cacfcdbe412d10bc39e458c26ad684014999dabf2c06ea8536663ffffa",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4b68a055f29abe33cfb1e1ea5300c41a63b1f5309e7a67f265adf68cadd8cc72",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "服务条款｜圣诞节",
+    "description": "本站服务条款：使用圣诞节日期查询、由来与习俗介绍时，您和我们各自的权利与责任。",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "服务条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "40103282c6d8fe049acb9aba1d0f9dd79d93b1e0c67b09fd9dca74c7d3244295",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ea7bdef5bfab104fa992845918c325ba460bab079984aef8c4c490424f240115",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "联系我们｜圣诞节",
+    "description": "对日期、倒计时或内容有疑问，或发现结果不对，用页面留言表单写信给本站。说明你看到的输入与期望结果，我们会逐条查看回复。",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "联系我们",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4c03b1e27c867de313928922f2d2a546e6411b686f0ee1d55ad0faa5a26e04a7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f7d10884c7dbfe048f954459405cddc28970d08a0dc8ce79637cd9cc59255326",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  }
+],
+  "nav": [
+  {
+    "label": "首页",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#0b3b2e",
+  "surface": "#104c3b",
+  "text": "#f5f1e6",
+  "accent": "#e4574a",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "整屏色场上的单栏叙事：首屏左右分栏（标题+印章卡），以下各节以 12 栏网格单列推进，内页回到一条 48ch 阅读栏",
+  "navigationModel": "顶部一条极简导航（首页、联系我们），页脚承载全部页面入口，无下拉无二级菜单",
+  "heroComposition": "深绿整屏色场，一侧标题与导语、另一侧红色印章答案卡（桌面：标题左五列、印章卡右七列），卡内金色倒计时条；移动端按标题→印",
+  "radiusFamily": "卡片 14px 圆角，按钮全圆胶囊，印章元素正圆",
+  "buttonGeometry": "实心红胶囊，48px 高，主按钮全站唯一强调色填充",
+  "surfaceTreatment": "卡片用比地深一档的实色面，静止元素一律无 box-shadow、无描边光晕，印章卡以红色实面本身浮起；首屏底图与所有块在",
+  "backgroundTexture": "无纹理：纯色场，靠色阶分节",
+  "dataDisplay": "数字一律等宽对齐（tabular-nums），年份对照用真表格，倒计时四格等宽金框",
+  "iconLanguage": "圆章与日历格母题：图标均为圆形封边内的简单几何形",
+  "sectionSequence": [
+    "date-answer",
+    "countdown",
+    "origin",
+    "customs",
+    "blessings-preview"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "印章落定：加载时印章卡一次 0.96→1 缩放",
+    "倒计时数字换值时 120ms 透明度过渡",
+    "复制按钮点击后短暂变金显示已复制"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 500,
+  "headingCase": "none",
+  "contentMeasure": 48,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#0b3b2e",
+    "surface": "#104c3b",
+    "text": "#f5f1e6",
+    "accent": "#e4574a",
+    "secondary": "#e8b44a",
+    "gradient": {
+      "angle": 180,
+      "from": "#253e31",
+      "to": "#4c4336"
+    },
+    "font": "'Noto Sans SC',system-ui,sans-serif",
+    "headingFont": "'ZCOOL XiaoWei','Noto Serif SC',serif"
+  },
+  "variantDefaults": {
+    "hero": "大号站酷小薇标题最多两行，一句导语，无眉题无角标",
+    "tool": "红色印章答案卡：一个有边界的红实面卡片，全部控件在卡内，主按钮为卡内唯一实心红胶囊",
+    "actions": "primary button：实心红胶囊 48px 高；not-ready 同形降对比加 aria-disabled；s",
+    "input": "text input/textarea：surface 底、2px 暖白35%边线、10px 圆角、17px 字号、聚焦",
+    "select": "appearance:none 加内联 SVG 金色 chevron，与输入框同一族",
+    "slider": "accent-color 金色轨道与圆拇指，当前值以文字显示在旁",
+    "cards": "祝福复制卡：surface 实色面，右上角小印章形复制按钮，点击变金显示已复制"
+  },
+  "aestheticDirection": "平安夜的日历红章",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.3
+    },
+    "displayFloorBoost": 1.15,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "日期不漂移，永远12月25日。",
+    "lede": "打开即见当年圣诞节的日期、星期与农历对照，倒计时逐秒走到12月25日零点。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "大号宋体标题加一句导语，不做眉题不加角标",
+                "source": "date-answer",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "红色印章答案卡：圆章年份、12月25日、星期与农历对照、距今天数一行金框",
+                "capability": "xmas-date-answer",
+                "motion": "加载时印章自 0.96 缩放落定一次，数字不做常驻动画"
+              },
+              {
+                "type": "tool",
+                "variant": "金框倒计时条，天时分秒四位大数字，紧贴答案卡下缘",
+                "capability": "xmas-countdown",
+                "motion": "数字逐秒更新，翻动用 120ms 的透明度过渡，prefers-reduced-motion 下直接换值"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "origin",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "source": "origin",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "media",
+            "source": "customs",
+            "span": 5
+          },
+          {
+            "type": "prose",
+            "source": "customs",
+            "span": 7
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "blessings-preview",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "三张祝福复制卡，每卡右上角一枚小印章形复制按钮，点击后短暂显示已复制",
+                "source": "blessings-preview"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "大号宋体标题加一句导语，不做眉题不加角标",
+                  "source": "date-answer",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "红色印章答案卡：圆章年份、12月25日、星期与农历对照、距今天数一行金框",
+                  "capability": "xmas-date-answer",
+                  "motion": "加载时印章自 0.96 缩放落定一次"
+                },
+                {
+                  "type": "tool",
+                  "variant": "金框倒计时条，天时分秒四位大数字，紧贴答案卡下缘",
+                  "capability": "xmas-countdown",
+                  "motion": "数字逐秒更新，120ms 透明度过渡，prefers-reduced-motion 下直接换值"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "origin",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "origin",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "media",
+              "source": "customs",
+              "span": 5
+            },
+            {
+              "type": "prose",
+              "source": "customs",
+              "span": 7
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "blessings-preview",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "cards",
+                  "variant": "三张祝福复制卡，每卡右上角一枚小印章形复制按钮，点击后短暂显示已复制",
+                  "source": "blessings-preview"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "what-to-write",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "form",
+                  "variant": "印章式留言卡",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "称呼（可不填）",
+                      "name": "name"
+                    },
+                    {
+                      "type": "input",
+                      "label": "能收信的邮箱",
+                      "name": "email",
+                      "required": true
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "想说的内容",
+                      "name": "message",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-collect",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "server-logs"
+        },
+        {
+          "type": "prose",
+          "source": "contact-data"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-site-does",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "留言给本站",
+    "summary": "访客在联系页填写留言与联系方式，提交后由站点联系通道转发给站长",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "留言只保留内容与联系方式，用于回复，不作其他用途",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "称呼（可不填）"
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "能收信的邮箱",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "想说的内容",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "发送状态"
+      }
+    ],
+    "states": {
+      "idle": "表单待填写",
+      "working": "正在发送",
+      "success": "已收到，我们会在几个工作日内回复",
+      "error": "没发出去，请检查邮箱与留言内容后重试",
+      "empty": "请填写邮箱与留言"
+    },
+    "validation": [
+      {
+        "id": "email-format",
+        "rule": "邮箱格式有效且留言非空",
+        "message": "请填写能收信的邮箱和留言内容"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "留言内容与联系方式仅用于回复"
+    },
+    "telemetry": [
+      "contact-message-run"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "xmas-date-answer",
+    "title": "圣诞节日期答案卡",
+    "jtbd": "页面加载时，用访客设备本地时间立即计算当年圣诞节的公历日期、星期与农历对照，在首屏答案卡显示「YYYY年12月25日 星期X 农历XX月XX 距今N天」，无需任何点击或登录。",
+    "inputs": [],
+    "output": {
+      "label": "首屏答案卡",
+      "description": "红色印章卡：年份、12月25日、星期、农历对照、距今天数，加载即渲染"
+    },
+    "acceptance": [
+      {
+        "id": "answer-2026",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "2026年12月25日"
+          },
+          {
+            "kind": "contains",
+            "value": "星期五"
+          },
+          {
+            "kind": "contains",
+            "value": "农历十一月十七"
+          },
+          {
+            "kind": "contains",
+            "value": "距今"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "日期由访客设备本地时间在浏览器内计算，无任何上传"
+  },
+  {
+    "id": "xmas-countdown",
+    "title": "圣诞节逐秒倒计时",
+    "jtbd": "倒计时组件以访客本地时间为准逐秒更新到当年12月25日00:00的天、时、分、秒；12月26日00:00起自动切换为下一年圣诞节的倒计时，天数始终为正数。",
+    "inputs": [],
+    "output": {
+      "label": "倒计时条",
+      "description": "天、时、分、秒四格数字，逐秒更新，渲染在 [data-countdown] 内，四格各带 data-cd"
+    },
+    "acceptance": [
+      {
+        "id": "ticking",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "wait",
+            "ms": 1200
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-cd]",
+            "min": 4
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-countdown]",
+            "contains": "天"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "计时完全在访客设备本地进行"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["页面加载时，用访客设备本地时间立即计算当年圣诞节的公历日期、星期与农历对照，在首屏答案卡显示「YYYY年12月25日 星期X 农历XX月XX 距今N天」，无需任何点击或登录。","倒计时组件以访客本地时间为准逐秒更新到当年12月25日00:00的天、时、分、秒；12月26日00:00起自动切换为下一年圣诞节的倒计时，天数始终为正数。"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "6a21f4c9ccae34fb60440ae709a352dc998ae1de85d6f209babb7bae8de17393",
+  "assetPlan": [
+  {
+    "path": "/images/christmas-tree-lights.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/724375/pexels-photo-724375.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/green-and-gold-colored-lighted-christmas-tree-724375/",
+    "license": "pexels-license",
+    "attribution": "Burak The Weekender via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "origin",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "收进与全站一致的暗绿色温，卡片式圆角嵌入由来一节右列，配一行小字图注"
+  },
+  {
+    "path": "/images/snowy-christmas-street.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/9996262/pexels-photo-9996262.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/town-in-christmas-decorations-9996262/",
+    "license": "pexels-license",
+    "attribution": "Andrew Nevins via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "customs",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "与树灯图同尺寸卡片对置在习俗一节左列，同一色温处理，两节图互为镜像"
+  },
+  {
+    "path": "/images/christmas-gifts-red.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/34932733/pexels-photo-34932733.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/festive-christmas-gift-boxes-with-red-ribbons-34932733/",
+    "license": "pexels-license",
+    "attribution": "🇻🇳🇻🇳Nguyễn Tiến Thịnh 🇻🇳🇻🇳 via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "blessings-preview",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "窄幅小图放在祝福复制卡一列的末端收尾，不做大图，避免与复制动作争视线"
+  },
+  {
+    "path": "/images/christmas-apples-winter.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/14755524/pexels-photo-14755524.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/baby-girl-on-a-christmas-photoshoot-14755524/",
+    "license": "pexels-license",
+    "attribution": "Janko Ferlic via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "countdown",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "窄幅小图嵌在倒计时条一侧的留白处，与答案卡的红金两色呼应"
+  },
+  {
+    "path": "/images/entities/xmas-2026-date.svg",
+    "subject": "2026",
+    "purpose": "",
+    "alt": "2026",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "xmas-2026-date",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/2027.svg",
+    "subject": "2027",
+    "purpose": "",
+    "alt": "2027",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "2027",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/2028.svg",
+    "subject": "2028",
+    "purpose": "",
+    "alt": "2028",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "2028",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/2029.svg",
+    "subject": "2029",
+    "purpose": "",
+    "alt": "2029",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "2029",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/2030.svg",
+    "subject": "2030",
+    "purpose": "",
+    "alt": "2030",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "2030",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0B3B2E;--surface:#104C3B;--text:#F5F1E6;--accent:#E4574A;--accent-ink:#2A0B08;--secondary:#E8B44A;--radius:14px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--measure:48ch}html{background:var(--background);color:var(--text);font-family:'Noto Sans SC',system-ui,sans-serif;font-size:17px;line-height:1.8}body{margin:0;text-wrap:pretty}h1,h2,h3{font-family:'ZCOOL XiaoWei','Noto Serif SC',serif;font-weight:500;letter-spacing:0;line-height:1.3;text-wrap:balance}a{color:var(--secondary)}.seal{background:var(--accent);color:var(--text);border-radius:var(--radius);padding:var(--space-4)}.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;min-height:48px;padding:12px 28px;font-size:17px}.btn-primary:hover{filter:brightness(1.08)}.btn-primary:active{filter:brightness(.92)}.btn-primary[aria-disabled=true]{opacity:.5}.btn-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.btn-secondary{background:var(--surface);color:var(--text);border:2px solid rgba(245,241,230,.35);border-radius:999px;min-height:48px;padding:12px 28px;font-size:17px}.btn-secondary:hover{border-color:var(--secondary)}.btn-secondary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}input,textarea,select{background:var(--surface);color:var(--text);border:2px solid rgba(245,241,230,.35);border-radius:10px;padding:12px;font-size:17px}select{appearance:none;padding-right:36px}input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}.cd-num{font-family:'ZCOOL XiaoWei',serif;color:var(--secondary);font-variant-numeric:tabular-nums}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "xmas-date-answer",
+    "xmas-countdown"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"],
+  "ogImage": "/images/christmas-apples-winter.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "本站",
+    "links": [
+      {
+        "label": "首页·日期与倒计时",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "支持",
+    "links": [
+      {
+        "label": "联系我们",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "法律",
+    "links": [
+      {
+        "label": "隐私政策",
+        "href": "/privacy/"
+      },
+      {
+        "label": "服务条款",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "本站为独立运营的节日信息站，与所提及的任何机构、品牌或平台均无隶属关系；日期与农历信息仅供参考，请以官方万年历为准。"
+}
