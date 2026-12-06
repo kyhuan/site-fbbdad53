@@ -7,10 +7,13 @@ import { useEffect, useRef, useState } from "react";
 import { xmasAnswer, countdownParts, type XmasAnswer } from "../../lib/xmas";
 import type { UiStrings } from "../../lib/ui-strings";
 import { copyText } from "./copyText";
+import { attemptId, reportToolJob, track } from "../../lib/events";
 
 export default function XmasTool({ strings: t }: { strings: UiStrings }) {
   const [ans, setAns] = useState<XmasAnswer>(() => xmasAnswer(new Date()));
   const [copied, setCopied] = useState(false);
+  // One anonymous attempt id for this page-load attempt's events.
+  const attempt = useRef(attemptId());
   // The countdown cells and the days line are painted straight to the DOM,
   // so the visitor's own clock always wins over the build-time server text —
   // a static-export page must never show the minutes that passed since `next build`.
@@ -40,6 +43,10 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
     if (await copyText(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 800);
+      // First action after the result = the visitor saved it: one tool_job.
+      reportToolJob({ outcome: "ok", ms: 0, lane: "browser", dur_s: 0, fmt: "text" }, attempt.current);
+    } else {
+      track("task_error", { reason: "clipboard_blocked" }, attempt.current);
     }
   }
 
@@ -53,15 +60,6 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           <div className="year" suppressHydrationWarning>
             {ans.year} · {t.sealYearSuffix}
           </div>
-          <button
-            type="button"
-            className={`copy-answer${copied ? " ok" : ""}`}
-            onClick={copyAnswer}
-            aria-label={t.copyAnswerAria}
-            data-copy-answer
-          >
-            {copied ? t.copiedButton : t.copyAnswerButton}
-          </button>
         </div>
         <div className="date" suppressHydrationWarning>
           {ans.dateText}
@@ -73,6 +71,16 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           {t.daysPrefix} <span data-days ref={(el) => { cdRefs.current.days = el; }}>{ans.days}</span> {t.daysSuffix}
         </div>
       </div>
+      {/* The tool's one primary action: copy the whole answer. Solid accent. */}
+      <button
+        type="button"
+        className={`tool-cta${copied ? " ok" : ""}`}
+        onClick={copyAnswer}
+        aria-label={t.copyAnswerAria}
+        data-copy-answer
+      >
+        {copied ? t.copiedButton : t.copyAnswerButton}
+      </button>
       <div
         className="cd"
         data-tool="xmas-countdown"

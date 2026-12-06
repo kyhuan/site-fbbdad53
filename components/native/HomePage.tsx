@@ -134,7 +134,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <main id="main">
         <div className="wrap">
           {/* First screen: headline + answer card + countdown, the tool itself. */}
-          <section className="hero" id="date-answer">
+          <section className="hero" id="tool">
             <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: "url(/images/christmas-apples-winter.png)" }} />
             <div className="hero-copy">
               <h1>{content.h1}</h1>
@@ -175,7 +175,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="closing">
               <h2>{t.backToTool}</h2>
               <div className="action">
-                <a className="btn-primary" href="#date-answer">
+                <a className="btn-primary" href="#tool">
                   {cta?.label ?? t.backToTool}
                 </a>
               </div>

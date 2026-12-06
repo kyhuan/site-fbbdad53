@@ -1,20 +1,25 @@
 // Blessing cards, each with a one-tap copy button. All client-side.
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 import { copyText } from "./copyText";
+import { attemptId, reportToolJob, track } from "../../lib/events";
 
 type Item = { title: string; body: string };
 
 export default function Blessings({ items, strings: t }: { items: Item[]; strings: UiStrings }) {
   const [copied, setCopied] = useState<number | null>(null);
+  const attempt = useRef(attemptId());
 
   async function onCopy(index: number, text: string) {
-    const ok = await copyText(text);
-    if (!ok) return;
-    setCopied(index);
-    setTimeout(() => setCopied((cur) => (cur === index ? null : cur)), 800);
+    if (await copyText(text)) {
+      setCopied(index);
+      setTimeout(() => setCopied((cur) => (cur === index ? null : cur)), 800);
+      reportToolJob({ outcome: "ok", ms: 0, lane: "browser", dur_s: 0, fmt: "text" }, attempt.current);
+    } else {
+      track("task_error", { reason: "clipboard_blocked" }, attempt.current);
+    }
   }
 
   return (

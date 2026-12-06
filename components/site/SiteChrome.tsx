@@ -2,9 +2,11 @@
 // page renders them; the words come from lib/ui-strings, the links and
 // groups from lib/site-config.
 "use client";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { reportPageView } from "../../lib/events";
 
 type HeaderProps = { config: SiteConfig; currentPath?: string };
 type FooterProps = { config: SiteConfig };
@@ -18,6 +20,11 @@ function normalizePath(href: string, currentPath: string): boolean {
 export function SiteHeader({ config, currentPath }: HeaderProps) {
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
+  // One anonymous page_view per load, marked as an entrance when it opens a
+  // visit (referrer is another host or empty, not a reload).
+  useEffect(() => {
+    reportPageView();
+  }, [pathname]);
   const t = uiStringsFor(config.language ?? "zh");
   const nav = config.nav ?? [];
   return (

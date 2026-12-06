@@ -118,6 +118,7 @@ export default {
       try {
         const url = new URL(request.url);
         if (url.pathname === "/api/_site/contact") return await handleContact(request, env);
+        if (url.pathname === "/api/_site/events") return await handleEvents(request, env);
       } catch {
         // fall through to assets
       }
@@ -162,6 +163,43 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// ---- Anonymous aggregate events: POST /api/_site/events -------------------
+// Counts only: page_view, task_start, task_complete, task_error, tool_job.
+// Aggregate mode — the page keeps nothing in the browser (no cookie, no
+// storage); each event carries a random id, at most an anonymous attempt id,
+// its props (numbers and short codes, never a file name or anything the
+// visitor gave) and the path. Kept in D1, table shipsite_events.
+const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "tool_job"]);
+
+async function handleEvents(request, env) {
+  if (!env.DB) return Response.json({ error: "events_unavailable" }, { status: 503 });
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "invalid_body" }, { status: 400 });
+  }
+  const name = String(body.name || "");
+  if (!EVENT_NAMES.has(name)) return Response.json({ error: "invalid_name" }, { status: 400 });
+  const id = String(body.id || "").slice(0, 40) || crypto.randomUUID();
+  const attempt = String(body.attempt_id || "").slice(0, 40) || null;
+  const path = String(body.path || "/").slice(0, 200);
+  let props = body.props;
+  if (props === null || typeof props !== "object" || Array.isArray(props)) props = {};
+  let propsJson;
+  try {
+    propsJson = JSON.stringify(props).slice(0, 2000);
+  } catch {
+    propsJson = "{}";
+  }
+  const createdAt = String(body.created_at || "").slice(0, 40) || new Date().toISOString();
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, attempt_id, props, path, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, attempt, propsJson, path, createdAt)
+    .run();
+  return Response.json({ ok: true }, { status: 202 });
+}
 
 // ---- Contact form: POST /api/_site/contact -------------------------------
 // Keeps each message in D1 (bound as DB), table shipsite_contact_messages,
