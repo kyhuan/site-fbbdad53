@@ -3,7 +3,7 @@
 // no input, no server, no wait: the answer is the first thing on screen.
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { xmasAnswer, countdownParts, type XmasAnswer } from "../../lib/xmas";
 import type { UiStrings } from "../../lib/ui-strings";
 import { copyText } from "./copyText";
@@ -11,11 +11,25 @@ import { copyText } from "./copyText";
 export default function XmasTool({ strings: t }: { strings: UiStrings }) {
   const [ans, setAns] = useState<XmasAnswer>(() => xmasAnswer(new Date()));
   const [copied, setCopied] = useState(false);
+  // The countdown cells and the days line are painted straight to the DOM,
+  // so the visitor's own clock always wins over the build-time server text —
+  // a static-export page must never show the minutes that passed since `next build`.
+  const cdRefs = useRef<{ d?: HTMLElement | null; h?: HTMLElement | null; m?: HTMLElement | null; s?: HTMLElement | null; days?: HTMLElement | null }>({});
 
   useEffect(() => {
-    const tick = () => setAns(xmasAnswer(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
+    const paint = () => {
+      const a = xmasAnswer(new Date());
+      setAns(a);
+      const c = countdownParts(a.ms);
+      const r = cdRefs.current;
+      if (r.d) r.d.textContent = c.days;
+      if (r.h) r.h.textContent = c.hours;
+      if (r.m) r.m.textContent = c.minutes;
+      if (r.s) r.s.textContent = c.seconds;
+      if (r.days) r.days.textContent = String(a.days);
+    };
+    paint();
+    const id = setInterval(paint, 1000);
     return () => clearInterval(id);
   }, []);
 
@@ -56,7 +70,7 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           {ans.weekday} · {ans.lunarText}
         </div>
         <div className="days" suppressHydrationWarning>
-          {t.daysPrefix} <span data-days>{ans.days}</span> {t.daysSuffix}
+          {t.daysPrefix} <span data-days ref={(el) => { cdRefs.current.days = el; }}>{ans.days}</span> {t.daysSuffix}
         </div>
       </div>
       <div
@@ -71,7 +85,7 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
         suppressHydrationWarning
       >
         <span className="grp">
-          <span className="num" data-cd data-cd-d suppressHydrationWarning>
+          <span className="num" data-cd data-cd-d suppressHydrationWarning ref={(el) => { cdRefs.current.d = el; }}>
             {cd.days}
           </span>
           <span className="unit">{t.unitDays}</span>
@@ -80,7 +94,7 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           ·
         </span>
         <span className="grp">
-          <span className="num" data-cd data-cd-h suppressHydrationWarning>
+          <span className="num" data-cd data-cd-h suppressHydrationWarning ref={(el) => { cdRefs.current.h = el; }}>
             {cd.hours}
           </span>
           <span className="unit">{t.unitHours}</span>
@@ -89,7 +103,7 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           ·
         </span>
         <span className="grp">
-          <span className="num" data-cd data-cd-m suppressHydrationWarning>
+          <span className="num" data-cd data-cd-m suppressHydrationWarning ref={(el) => { cdRefs.current.m = el; }}>
             {cd.minutes}
           </span>
           <span className="unit">{t.unitMinutes}</span>
@@ -98,7 +112,7 @@ export default function XmasTool({ strings: t }: { strings: UiStrings }) {
           ·
         </span>
         <span className="grp">
-          <span className="num" data-cd data-cd-s suppressHydrationWarning>
+          <span className="num" data-cd data-cd-s suppressHydrationWarning ref={(el) => { cdRefs.current.s = el; }}>
             {cd.seconds}
           </span>
           <span className="unit">{t.unitSeconds}</span>
