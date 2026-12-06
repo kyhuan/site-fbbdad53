@@ -1,10 +1,12 @@
 // The site's shared chrome: header and footer. Server components — every
 // page renders them; the words come from lib/ui-strings, the links and
 // groups from lib/site-config.
+"use client";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type HeaderProps = { config: SiteConfig; currentPath: string };
+type HeaderProps = { config: SiteConfig; currentPath?: string };
 type FooterProps = { config: SiteConfig };
 
 function normalizePath(href: string, currentPath: string): boolean {
@@ -14,6 +16,8 @@ function normalizePath(href: string, currentPath: string): boolean {
 }
 
 export function SiteHeader({ config, currentPath }: HeaderProps) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
   const t = uiStringsFor(config.language ?? "zh");
   const nav = config.nav ?? [];
   return (
@@ -34,7 +38,7 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
             </a>
             <nav className="nav-links" aria-label={t.navLabel}>
               {nav.map((link) => {
-                const current = normalizePath(link.href, currentPath);
+                const current = normalizePath(link.href, path);
                 return (
                   <a key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
                     {link.label}

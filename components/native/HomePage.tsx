@@ -157,7 +157,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </section>
           ) : null}
 
-          <section className="section">
+          <section className="section closing-section">
             <div className="closing">
               <h2>{t.backToTool}</h2>
               <div className="action">
