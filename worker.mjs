@@ -115,12 +115,20 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (request.method === "POST") {
-      try {
-        const url = new URL(request.url);
-        if (url.pathname === "/api/_site/contact") return await handleContact(request, env);
-        if (url.pathname === "/api/_site/events") return await handleEvents(request, env);
-      } catch {
-        // fall through to assets
+      const url = new URL(request.url);
+      const apiRoute = url.pathname === "/api/_site/contact" ? handleContact
+        : url.pathname === "/api/_site/events" ? handleEvents
+        : null;
+      if (apiRoute) {
+        // An API route never falls through to the assets layer: a handler
+        // error answers JSON, not a 500 from a missing ASSETS binding (the
+        // smoke env has none, run_47bd70d1-4b1 tool-smoke, 2026-12-06).
+        try {
+          return await apiRoute(request, env);
+        } catch (error) {
+          console.error(`api ${url.pathname}:`, error?.message || error);
+          return Response.json({ error: "api_unavailable" }, { status: 503 });
+        }
       }
     }
     const response = await env.ASSETS.fetch(request);
@@ -172,6 +180,24 @@ export default {
 // visitor gave) and the path. Kept in D1, table shipsite_events.
 const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "tool_job"]);
 
+// Schema bootstrap, matching migrations/0001_contact.sql and 0002_events.sql.
+// Some environments (the smoke env's D1, a freshly bound database) have the
+// binding but no migrations applied; the routes must store anyway. Cheap
+// after the first call per binding.
+const SCHEMA_READY = new WeakSet();
+async function ensureTables(db) {
+  if (SCHEMA_READY.has(db)) return;
+  await db.batch([
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT)"
+    ),
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, attempt_id TEXT, props TEXT, path TEXT, created_at TEXT NOT NULL)"
+    ),
+  ]);
+  SCHEMA_READY.add(db);
+}
+
 async function handleEvents(request, env) {
   if (!env.DB) return Response.json({ error: "events_unavailable" }, { status: 503 });
   let body;
@@ -194,10 +220,18 @@ async function handleEvents(request, env) {
     propsJson = "{}";
   }
   const createdAt = String(body.created_at || "").slice(0, 40) || new Date().toISOString();
-  await env.DB
-    .prepare("INSERT INTO shipsite_events (id, name, attempt_id, props, path, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, name, attempt, propsJson, path, createdAt)
-    .run();
+  try {
+    await ensureTables(env.DB);
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, attempt_id, props, path, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, attempt, propsJson, path, createdAt)
+      .run();
+  } catch (error) {
+    // A store hiccup (store not migrated yet, transient D1 error) is not a
+    // 500: the beacon is best-effort and the page swallows the answer.
+    console.error("events insert:", error?.message || error);
+    return Response.json({ error: "events_unavailable" }, { status: 503 });
+  }
   return Response.json({ ok: true }, { status: 202 });
 }
 
@@ -246,9 +280,15 @@ async function handleContact(request, env) {
     if (ref) path = new URL(ref).pathname;
   } catch {}
   const payload = JSON.stringify({ name, email, message });
-  await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
-    .bind(contactId(), path, payload, new Date().toISOString())
-    .run();
+  try {
+    await ensureTables(env.DB);
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(contactId(), path, payload, new Date().toISOString())
+      .run();
+  } catch (error) {
+    console.error("contact insert:", error?.message || error);
+    return Response.json({ error: "contact_unavailable" }, { status: 503 });
+  }
   return Response.json({ ok: true }, { status: 201 });
 }

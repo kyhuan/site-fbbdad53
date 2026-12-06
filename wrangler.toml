@@ -68,8 +68,10 @@ SHIPSITE_ENVIRONMENT = "production"
 binding = "DB"
 database_name = "site-fbbdad53-preview"
 database_id = "c2b2a4e7-35d8-4cea-9547-6a35a7c25ce9"
+migrations_dir = "migrations"
 
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "site-fbbdad53-production"
 database_id = "d2091142-16cf-4bc5-a3ff-4fc387705648"
+migrations_dir = "migrations"
