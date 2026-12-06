@@ -158,11 +158,13 @@ figure img { width: 100%; max-height: 380px; object-fit: cover; border-radius: v
 figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-height: 1.6; }
 
 /* Table */
+.table-wrap { overflow-x: auto; }
+.cols > * { min-width: 0; }
 .ss-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 20px 0 8px; }
 .ss-table th, .ss-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
 .ss-table th { font-family: var(--font-display); color: var(--secondary); font-weight: 500; }
 .ss-table caption { text-align: left; color: var(--text-muted); font-size: 14px; padding-bottom: 8px; }
-.src-link { display: inline-block; min-height: 24px; color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; white-space: nowrap; }
+.src-link { display: inline-block; min-height: 24px; color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 .src-link:hover { color: var(--accent); }
 
 /* Blessings */

@@ -14,11 +14,12 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-06 · Maker chose build: On the / multi-year table (2026–2030), every row's 来源 citation is a page that actually displays that row's year, date, weekday and lunar value: 2026 stays on th — why: QA blocked launch on one finding: the multi-year table's 2027–2029 rows cite https://wannianrili.bmcx.com/shengdanjie__jieri/, which only shows the current year (verified live: the page states only 2026年12月25日 星期五 农历十一月十七). The values are c (from run_47bd70d1-4b1-infra-qa)
 
 ## Open issues
 - 2026-12-06 · 首页渲染稿两栏次序与 first_screen_brief 相反（标题在右、印章卡在左）；文档已定为标题左五列、印章卡右七列，工程师需按文档而非渲染稿排布 — why: render_draft 是唯一一次绘制，不再重画；以契约文字为准 (from run_ddf1c84a-a88)
 
 ## Lessons
+- 2026-12-06 · 多年表格（2026–2030）的每一行来源必须指向真正显示该年份数值的页面：wannianrili.bmcx.com/shengdanjie__jieri/ 和 djs.bmcx.com 只显示当年（2026），不能引用未来年份。2027/2028/2029 引用香港天文台公曆農曆對照表 https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T<年份>c.txt，该文件逐年列全年的 — why: QA launch blocker content:data-values-not-in-source：4/5 抽样行的来源页不显示所引年份，数值本身经独立核验是对的，只是引用错了页面。 (from run_47bd70d1-4b1-infra-qa)
 - 2026-12-06 · checks/verify-live.mjs must catch every error and always print the VERIFY_LIVE report line before exiting: an uncaught await (goto timeout, launch failure) exits 1 with no line and reads as a failed run even when QA's ow — why: t20 verify_live FAILED with "script printed no VERIFY_LIVE report line" in both browsers while the platform script passed; hardening the script (try/catch around each control) cleared it. (from run_47bd70d1-4b1)
 - 2026-12-06 · 图库照片入口不能写 license CC0 + source open-collection：校验要求 sourced license 必须配直接 HTTPS 图片 URL；无 URL 的图库抓取一律写 license/source ai-image-generated + fallback_query + .png 路径，构建时自动转图库搜索 — why: 本站三次 open-collection 条目全被 gate 拒，改通道后通过 (from run_ddf1c84a-a88)

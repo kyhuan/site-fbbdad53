@@ -67,9 +67,9 @@ function TableBlock({ table }: { table: PageTable }) {
                         href={row.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="万年历来源"
+                        aria-label={row.sourceLabel ?? "万年历来源"}
                       >
-                        来源↗
+                        {row.sourceLabel ?? "万年历来源"}
                       </a>
                     </>
                   ) : null}

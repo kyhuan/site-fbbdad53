@@ -58,7 +58,8 @@
               "ev_023"
             ],
             "observedAt": "2026-12-05T09:14:24.823Z",
-            "sourceUrl": "https://wannianrili.bmcx.com/shengdanjie__jieri/"
+            "sourceUrl": "https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2027c.txt",
+            "sourceLabel": "香港天文台公曆農曆對照表 2027"
           },
           {
             "cells": [
@@ -73,7 +74,8 @@
               "ev_023"
             ],
             "observedAt": "2026-12-05T09:14:24.823Z",
-            "sourceUrl": "https://wannianrili.bmcx.com/shengdanjie__jieri/"
+            "sourceUrl": "https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2028c.txt",
+            "sourceLabel": "香港天文台公曆農曆對照表 2028"
           },
           {
             "cells": [
@@ -88,7 +90,8 @@
               "ev_023"
             ],
             "observedAt": "2026-12-05T09:14:24.823Z",
-            "sourceUrl": "https://wannianrili.bmcx.com/shengdanjie__jieri/"
+            "sourceUrl": "https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2029c.txt",
+            "sourceLabel": "香港天文台公曆農曆對照表 2029"
           },
           {
             "cells": [
@@ -99,12 +102,13 @@
             ],
             "status": "working",
             "recordKey": "2030",
-            "evidenceRefs": [
-              "ev_023"
-            ],
-            "observedAt": "2026-12-05T09:14:24.823Z",
-            "sourceUrl": "https://wannianrili.bmcx.com/shengdanjie__jieri/"
-          }
+  "evidenceRefs": [
+    "ev_023"
+  ],
+  "observedAt": "2026-12-05T09:14:24.823Z",
+  "sourceUrl": "https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2030c.txt",
+  "sourceLabel": "香港天文台公曆農曆對照表 2030"
+}
         ],
         "lastCheckedAt": "2026-12-05"
       }

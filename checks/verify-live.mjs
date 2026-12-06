@@ -76,14 +76,14 @@ try {
   // Copy answer button (clipboard permissions exist only in chromium)
   if (browser !== "webkit") {
     await p.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: URL });
-    const copyBtn = p.locator("button.copy-answer").first();
+    const copyBtn = p.locator("button[data-copy-answer]").first();
     if (await copyBtn.count()) {
       await copyBtn.click();
       await p.waitForTimeout(400);
       let clip = "";
       try { clip = await p.evaluate(() => navigator.clipboard.readText()); } catch {}
       mark("copy-answer", /12月25日/.test(clip) || /圣诞/.test(clip), clip.slice(0, 50));
-    } else mark("copy-answer", false, "no .copy-answer button");
+    } else mark("copy-answer", false, "no button[data-copy-answer]");
   }
 
   // First screen: tool output + primary action within the viewport

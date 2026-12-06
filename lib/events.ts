@@ -30,7 +30,6 @@ export function track(name: string, props: Props = {}, attempt: string | null = 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body,
-      keepalive: true,
     }).catch(() => {});
   } catch {
     // measuring never breaks the page
