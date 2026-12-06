@@ -59,6 +59,20 @@ function TableBlock({ table }: { table: PageTable }) {
               {row.cells.map((cell, j) => (
                 <td key={j}>
                   <InlineText text={cell} />
+                  {j === row.cells.length - 1 && row.sourceUrl ? (
+                    <>
+                      {" "}
+                      <a
+                        className="src-link"
+                        href={row.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="万年历来源"
+                      >
+                        来源↗
+                      </a>
+                    </>
+                  ) : null}
                 </td>
               ))}
             </tr>
