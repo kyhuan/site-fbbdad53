@@ -20,4 +20,5 @@ _(none yet)_
 - 2026-12-06 · 首页渲染稿两栏次序与 first_screen_brief 相反（标题在右、印章卡在左）；文档已定为标题左五列、印章卡右七列，工程师需按文档而非渲染稿排布 — why: render_draft 是唯一一次绘制，不再重画；以契约文字为准 (from run_ddf1c84a-a88)
 
 ## Lessons
+- 2026-12-06 · checks/verify-live.mjs must catch every error and always print the VERIFY_LIVE report line before exiting: an uncaught await (goto timeout, launch failure) exits 1 with no line and reads as a failed run even when QA's ow — why: t20 verify_live FAILED with "script printed no VERIFY_LIVE report line" in both browsers while the platform script passed; hardening the script (try/catch around each control) cleared it. (from run_47bd70d1-4b1)
 - 2026-12-06 · 图库照片入口不能写 license CC0 + source open-collection：校验要求 sourced license 必须配直接 HTTPS 图片 URL；无 URL 的图库抓取一律写 license/source ai-image-generated + fallback_query + .png 路径，构建时自动转图库搜索 — why: 本站三次 open-collection 条目全被 gate 拒，改通道后通过 (from run_ddf1c84a-a88)

@@ -7,8 +7,15 @@ const results = { controls: [], downloads: [], share: undefined, overflow: [], c
 let ok = true;
 const mark = (name, passed, detail) => { results.controls.push({ name, ok: !!passed, detail }); if (!passed) ok = false; };
 
-const engine = browser === "webkit" ? webkit : chromium;
-const b = await engine.launch();
+let b;
+try {
+  const engine = browser === "webkit" ? webkit : chromium;
+  b = await engine.launch();
+} catch (e) {
+  mark("browser-launch", false, String(e).slice(0, 80));
+  console.log("VERIFY_LIVE " + JSON.stringify(results));
+  process.exit(1);
+}
 const errors = [];
 const failed = [];
 
@@ -18,6 +25,16 @@ async function newPage(ctx) {
   p.on("requestfailed", (r) => { const u = r.url(); if (u.startsWith(URL) || u.startsWith("/")) failed.push(u); });
   p.on("response", (r) => { if (r.url().startsWith(URL) && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
   return p;
+}
+
+// goto that never throws: "load" + settle, falls back from networkidle
+async function open(p, path) {
+  try {
+    await p.goto(URL + path, { waitUntil: "networkidle", timeout: 20000 });
+  } catch {
+    await p.goto(URL + path, { waitUntil: "load", timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(1500);
+  }
 }
 
 // Independent countdown compute (local midnight Dec 25, visitor's clock)
@@ -34,10 +51,10 @@ function wantParts() {
 }
 
 // --- Desktop run: home tool ---
-{
+try {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await newPage(ctx);
-  await p.goto(URL + "/", { waitUntil: "networkidle" });
+  await open(p, "/");
 
   // Answer card visible with real date
   const card = p.locator("[data-tool-output]");
@@ -73,7 +90,7 @@ function wantParts() {
   // (measured BEFORE any scrollIntoView below, so the tool card is at its natural position)
   const fit = await p.evaluate(() => {
     const els = [...document.querySelectorAll("[data-tool-output], .tool-box")];
-    return els.every((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
+    return els.length > 0 && els.every((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
   });
   mark("first-screen-fit", fit, "tool card within 900px viewport");
 
@@ -94,21 +111,23 @@ function wantParts() {
   const ow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (ow > 0) { results.overflow.push(`desktop:${ow}px`); ok = false; }
   await ctx.close();
+} catch (e) {
+  mark("desktop-run", false, String(e).slice(0, 120));
 }
 
 // --- Mobile run: home, contact ---
-{
+try {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => { delete Navigator.prototype.gpu; });
   const p = await newPage(ctx);
-  await p.goto(URL + "/", { waitUntil: "networkidle" });
+  await open(p, "/");
   await p.locator("[data-tool-output]").waitFor({ state: "visible", timeout: 10000 });
   mark("mobile-answer", true, "answer card visible at 390");
   const ow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (ow > 0) { results.overflow.push(`mobile-home:${ow}px`); ok = false; }
 
   // contact form: wait until the status line reports a stored/failed outcome
-  await p.goto(URL + "/contact/", { waitUntil: "networkidle" });
+  await open(p, "/contact/");
   await p.fill('input[name="email"]', "test@example.com");
   await p.fill('textarea[name="message"]', "自动化测试消息，请忽略。");
   const status = p.locator("[data-shipsite-status]");
@@ -132,17 +151,19 @@ function wantParts() {
 
   // legal pages open
   for (const path of ["/privacy/", "/terms/"]) {
-    const r = await p.goto(URL + path, { waitUntil: "networkidle" });
+    const r = await p.goto(URL + path, { waitUntil: "load", timeout: 20000 });
     mark(`page ${path}`, r.status() === 200, `status ${r.status()}`);
     const ow3 = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (ow3 > 0) { results.overflow.push(`mobile ${path}:${ow3}px`); ok = false; }
   }
   await ctx.close();
+} catch (e) {
+  mark("mobile-run", false, String(e).slice(0, 120));
 }
 
 results.consoleErrors = errors.filter((e) => !/Report Only|report-only/.test(e));
 results.failedRequests = [...new Set(failed)];
 if (results.consoleErrors.length || results.failedRequests.length) ok = false;
-await b.close();
+await b.close().catch(() => {});
 console.log("VERIFY_LIVE " + JSON.stringify(results));
 process.exit(ok ? 0 : 1);
