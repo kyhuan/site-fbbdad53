@@ -114,6 +114,14 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (request.method === "POST") {
+      try {
+        const url = new URL(request.url);
+        if (url.pathname === "/api/_site/contact") return await handleContact(request, env);
+      } catch {
+        // fall through to assets
+      }
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -154,3 +162,55 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// ---- Contact form: POST /api/_site/contact -------------------------------
+// Keeps each message in D1 (bound as DB), table shipsite_contact_messages,
+// shape the owner's Studio inbox reads. Rate-limited per visitor; on a
+// preview key QA's x-shipsite-qa-visit header names the visit.
+const CONTACT_HITS = new Map();
+
+function contactId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function handleContact(request, env) {
+  if (!env.DB) {
+    return Response.json({ error: "contact_unavailable" }, { status: 503 });
+  }
+  const visitor = request.headers.get("x-shipsite-qa-visit")
+    || request.headers.get("cf-connecting-ip")
+    || "unknown";
+  const now = Date.now();
+  const hits = (CONTACT_HITS.get(visitor) || []).filter((t) => now - t < 3600000);
+  if (hits.length >= 5) {
+    return Response.json({ error: "rate_limited" }, { status: 429 });
+  }
+  hits.push(now);
+  CONTACT_HITS.set(visitor, hits);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "invalid_body" }, { status: 400 });
+  }
+  const email = String(body.email || "").trim();
+  const message = String(body.message || "").trim();
+  const name = String(body.name || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 5000) {
+    return Response.json({ error: "invalid_fields" }, { status: 400 });
+  }
+  let path = "/";
+  try {
+    const ref = request.headers.get("referer");
+    if (ref) path = new URL(ref).pathname;
+  } catch {}
+  const payload = JSON.stringify({ name, email, message });
+  await env.DB
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(contactId(), path, payload, new Date().toISOString())
+    .run();
+  return Response.json({ ok: true }, { status: 201 });
+}

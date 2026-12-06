@@ -50,9 +50,9 @@
               "2027",
               "12月25日",
               "星期六",
-              "—"
+              "十一月廿八"
             ],
-            "status": "unconfirmed",
+            "status": "working",
             "recordKey": "2027",
             "evidenceRefs": [
               "ev_023"
@@ -65,9 +65,9 @@
               "2028",
               "12月25日",
               "星期一",
-              "—"
+              "十一月初十"
             ],
-            "status": "unconfirmed",
+            "status": "working",
             "recordKey": "2028",
             "evidenceRefs": [
               "ev_023"
@@ -80,9 +80,9 @@
               "2029",
               "12月25日",
               "星期二",
-              "—"
+              "十一月廿一"
             ],
-            "status": "unconfirmed",
+            "status": "working",
             "recordKey": "2029",
             "evidenceRefs": [
               "ev_023"
@@ -95,9 +95,9 @@
               "2030",
               "12月25日",
               "星期三",
-              "—"
+              "十二月初一"
             ],
-            "status": "unconfirmed",
+            "status": "working",
             "recordKey": "2030",
             "evidenceRefs": [
               "ev_023"

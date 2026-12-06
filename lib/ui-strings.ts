@@ -1,35 +1,58 @@
 // The words the site's own code writes, in every language the site serves.
-//
 // Page copy lives in content/*.json. Everything else a visitor reads comes
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
 //
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// The site is Chinese (siteConfig.language = "zh"); pages pass
+// uiStringsFor(siteConfig.language) to their client tools.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "跳到正文",
+  brandName: "圣诞节",
+  navHome: "首页",
+  navContact: "联系我们",
+
+  toolLabel: "圣诞节日期与倒计时",
+  sealWord: "印",
+  sealYearSuffix: "圣诞节",
+  daysPrefix: "距今",
+  daysSuffix: "天",
+  countdownAria: "距离圣诞节倒计时",
+  unitDays: "天",
+  unitHours: "时",
+  unitMinutes: "分",
+  unitSeconds: "秒",
+
+  copyButton: "复制",
+  copiedButton: "已复制",
+  copyAriaPrefix: "复制祝福语：",
+  copyAnswerButton: "复制答案",
+  copyAnswerAria: "复制圣诞节的日期答案",
+
+  formEmailLabel: "你的邮箱（用于回复）",
+  formMessageLabel: "想说的内容",
+  formSubmit: "发送留言",
+  formSending: "正在发送…",
+  formStatusIdle: "",
+  formStatusOk: "留言已收到，我们会尽快查看回复。",
+  formStatusError: "发送失败，请稍后再试一次。",
+  formStatusInvalid: "请填写邮箱和留言内容再发送。",
+
+  formTitle: "给我们留言",
+  faqHeading: "常见问题",
+  backToTool: "回到日期与倒计时",
+  navLabel: "主导航",
+  footerNote: "",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+/** Each secondary language, keyed by its locale code. The site serves only
+ * zh today; a key left out shows the primary text. */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -43,12 +66,7 @@ export function formatMessage(template: string, values: Record<string, string | 
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
+/** A number as this language writes it. */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
