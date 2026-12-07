@@ -150,7 +150,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </section>
 
           {sections.map((section) => (
-            <section className={`section${section.id === "customs" ? " cols flip" : section.id === "date-answer" ? " cols" : ""}`} key={section.id} id={section.id}>
+            <section className={`section${section.id === "customs" ? " cols flip" : section.id === "date-answer" || section.id === "origin" ? " cols" : ""}`} key={section.id} id={section.id}>
               <SectionContent section={section} />
             </section>
           ))}
@@ -171,14 +171,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </section>
           ) : null}
 
-          <section className="section closing-section">
-            <div className="closing">
-              <h2>{t.backToTool}</h2>
-              <div className="action">
-                <a className="btn-primary" href="#tool">
-                  {cta?.label ?? t.backToTool}
-                </a>
-              </div>
+          {/* Compact close: the CTA alone. The tool is this page's top;
+              no repeated heading is needed to say where the button goes. */}
+          <section className="section closing-section" aria-label={t.backToTool}>
+            <div className="closing closing-compact">
+              <a className="btn-primary" href="#tool">
+                {cta?.label ?? t.backToTool}
+              </a>
             </div>
           </section>
         </div>

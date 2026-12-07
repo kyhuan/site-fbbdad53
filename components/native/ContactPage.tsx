@@ -88,15 +88,20 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           </section>
         ) : null}
 
-        <div className="closing">
-          {cta ? (
-            <div className="action">
-              <a className="btn-primary" href={cta.href}>
-                {cta.label}
-              </a>
-            </div>
-          ) : null}
-        </div>
+        {/* The page ends on the site's own job — the next real route back to
+            the tool — the same closing section the home page uses. */}
+        <section className="section closing-section" aria-label={t.backToTool}>
+          <div className="closing">
+            <h2>{t.backToTool}</h2>
+            {cta ? (
+              <div className="action">
+                <a className="btn-primary" href={cta.href}>
+                  {cta.label}
+                </a>
+              </div>
+            ) : null}
+          </div>
+        </section>
         </article>
       </main>
       <SiteFooter config={config} />

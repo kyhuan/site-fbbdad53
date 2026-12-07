@@ -245,6 +245,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 @media (max-width: 359px) { .closing-section > .closing { padding: 20px; } }
 @media (min-width: 1240px) { .closing-section > .closing { margin: 0 -40px; } }
 .closing h2 { font-size: var(--type-heading); }
+.closing-compact { padding: 20px 40px; justify-items: center; }
 .closing p { margin: 0; color: var(--text-muted); max-width: 60ch; }
 .closing .action { margin-top: 12px; }
 
