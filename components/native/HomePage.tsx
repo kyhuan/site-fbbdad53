@@ -22,11 +22,6 @@ const FIGURES: Record<string, { src: string; alt: string; caption: string }> = {
     alt: "雪夜里有灯饰的街道",
     caption: "雪夜里的街道灯饰：圣诞节前后的城市街景。",
   },
-  "blessings-preview": {
-    src: "/images/christmas-gifts-red.png",
-    alt: "红色包装的圣诞礼物",
-    caption: "红色包装的圣诞礼物：写祝福语时最常见的送礼物象。",
-  },
 };
 
 function TableBlock({ table }: { table: PageTable }) {
