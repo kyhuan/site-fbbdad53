@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import Blessings from "../site/Blessings";
 import { InlineText, Body } from "../site/InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
+import TableBlock from "../site/TableBlock";
 
 export default function BlessingsGuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "zh");
@@ -37,6 +38,7 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
               <div className="prose doc-body">
                 <h2 className="section-title">{section.title}</h2>
                 <Body text={section.body} />
+                {section.table ? <TableBlock table={section.table} /> : null}
               </div>
               {section.items && section.items.length > 0 ? (
                 <Blessings items={section.items} strings={t} />

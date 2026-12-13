@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { InlineText, Body } from "../site/InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
+import TableBlock from "../site/TableBlock";
 
 export default function PrivacyPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "zh");
@@ -11,7 +12,7 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="wrap doc">
+      <main id="main" className="wrap doc doc-centred">
         <article>
         <h1>{content.h1}</h1>
         {content.heroText ? (
@@ -36,6 +37,7 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
                   ))}
                 </ul>
               ) : null}
+              {section.table ? <TableBlock table={section.table} /> : null}
             </div>
           </section>
         ))}

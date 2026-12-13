@@ -21,7 +21,7 @@
   --secondary-line: rgba(232, 180, 74, 0.45);
   --radius: 14px;
   --radius-control: 10px;
-  --measure: 60em; /* ~60 汉字每行 at 16-17px, inside the 45-75 line length */
+  --measure: 46em; /* the one reading measure site-wide: ~46 汉字每行, inside the 45-90 line length */
   --wrap: 1160px;
   --font-display: "ZCOOL XiaoWei", "Noto Serif SC", serif;
   --font-text: "Noto Sans SC", system-ui, sans-serif;
@@ -99,9 +99,10 @@ a:hover { color: #F5F1E6; }
 .nav-links a[aria-current="page"] { color: var(--secondary); }
 
 /* Hero / tool */
-.hero { display: grid; grid-template-columns: 5fr 7fr; grid-template-areas: "copy tool" "lede lede"; gap: 16px 48px; align-items: center; padding: 56px 0 72px; position: relative; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; z-index: 0; pointer-events: none; }
-.hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+/* First screen: the tool is the page's subject — a one-line headline,
+   then the tool filling the width under it; the lede follows below. */
+.hero { display: grid; grid-template-columns: 1fr; grid-template-areas: "copy" "tool" "lede"; gap: 16px; align-items: start; padding: 36px 0 64px; }
+.hero > * { position: relative; }
 .hero-copy { grid-area: copy; }
 .hero-copy h1 { font-size: var(--type-display); margin: 0; }
 .hero-tool { grid-area: tool; }
@@ -157,11 +158,16 @@ a:hover { color: #F5F1E6; }
 /* Sections */
 .section { padding: var(--space-section) 0; }
 .section-title { font-size: var(--type-title); margin-bottom: 16px; }
+/* Headings take the same one measure the prose does: their right edges stop
+   together with the text under them instead of running block to block. */
+.section-title, .hero-copy h1, .doc h1, .doc .section h2, .faq-list h3, .closing h2 { max-width: var(--measure); }
 /* One reading measure across the site: prose spans the wrap at var(--measure);
    whatever sat beside it (figure, form) stacks below instead of leaving an
    empty column the prose can never fill. */
 .cols { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
 .prose p { max-width: var(--measure); margin: 0 0 16px; }
+/* src-link paragraphs sit as direct children of a section, outside .prose. */
+.section > p { max-width: var(--measure); }
 .prose p:last-child { margin-bottom: 0; }
 .prose a, article a { text-decoration: underline; text-underline-offset: 3px; }
 figure { margin: 0; }
@@ -208,6 +214,9 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .doc-points li, .doc-points li > * { color: var(--text-muted); }
 .doc-body { max-width: var(--measure); color: var(--text-muted); }
 .doc-body p { max-width: var(--measure); }
+/* A document page whose sections have nothing to sit beside: the column is
+   centred in the container, never left hugging one edge. */
+.doc-centred article { max-width: var(--measure); margin: 0 auto; }
 .faq-list { display: grid; gap: 28px; grid-template-columns: 1fr; max-width: var(--measure); }
 .faq-list h3 { font-size: 19px; font-family: var(--font-text); font-weight: 500; color: var(--text); margin-bottom: 6px; }
 .faq-list p { margin: 0; color: var(--text-muted); }
