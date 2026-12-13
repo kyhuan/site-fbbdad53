@@ -16,7 +16,6 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="wrap doc">
-        <article>
         <h1>{content.h1}</h1>
         {content.heroText ? (
           <p className="doc-lede">
@@ -102,7 +101,6 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             ) : null}
           </div>
         </section>
-        </article>
       </main>
       <SiteFooter config={config} />
     </>
