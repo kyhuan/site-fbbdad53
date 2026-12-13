@@ -1,0 +1,131 @@
+// The answer card + live countdown, the home page's tool.
+// Everything is computed in the visitor's browser from their own clock —
+// no input, no server, no wait: the answer is the first thing on screen.
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { xmasAnswer, countdownParts, type XmasAnswer } from "../../lib/xmas";
+import type { UiStrings } from "../../lib/ui-strings";
+import { copyText } from "./copyText";
+import { attemptId, reportToolJob, track } from "../../lib/events";
+
+export default function XmasTool({ strings: t }: { strings: UiStrings }) {
+  const [ans, setAns] = useState<XmasAnswer>(() => xmasAnswer(new Date()));
+  const [copied, setCopied] = useState(false);
+  // One anonymous attempt id for this page-load attempt's events.
+  const attempt = useRef(attemptId());
+  // The countdown cells and the days line are painted straight to the DOM,
+  // so the visitor's own clock always wins over the build-time server text —
+  // a static-export page must never show the minutes that passed since `next build`.
+  const cdRefs = useRef<{ d?: HTMLElement | null; h?: HTMLElement | null; m?: HTMLElement | null; s?: HTMLElement | null; days?: HTMLElement | null }>({});
+
+  useEffect(() => {
+    const paint = () => {
+      const a = xmasAnswer(new Date());
+      setAns(a);
+      const c = countdownParts(a.ms);
+      const r = cdRefs.current;
+      if (r.d) r.d.textContent = c.days;
+      if (r.h) r.h.textContent = c.hours;
+      if (r.m) r.m.textContent = c.minutes;
+      if (r.s) r.s.textContent = c.seconds;
+      if (r.days) r.days.textContent = String(a.days);
+    };
+    paint();
+    const id = setInterval(paint, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const cd = countdownParts(ans.ms);
+
+  async function copyAnswer() {
+    const text = `${ans.dateText} ${ans.weekday} ${ans.lunarText} ${t.daysPrefix}${ans.days}${t.daysSuffix}`;
+    if (await copyText(text)) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 800);
+      // First action after the result = the visitor saved it: one tool_job.
+      reportToolJob({ outcome: "ok", ms: 0, lane: "browser", dur_s: 0, fmt: "text" }, attempt.current);
+    } else {
+      track("task_error", { reason: "clipboard_blocked" }, attempt.current);
+    }
+  }
+
+  return (
+    <div className="tool-box" data-tool="xmas-date-answer" data-capability="xmas-date-answer" data-operation="text-transform" data-state="success">
+      <div className="seal-card" aria-live="polite" data-tool-output data-days={ans.days} data-year={ans.year} data-weekday={ans.weekday} data-lunar={ans.lunarText}>
+        <div className="stamp">
+          <div className="coin" aria-hidden="true">
+            {t.sealWord}
+          </div>
+          <div className="year" suppressHydrationWarning>
+            {ans.year} · {t.sealYearSuffix}
+          </div>
+        </div>
+        <div className="date" suppressHydrationWarning>
+          {ans.dateText}
+        </div>
+        <div className="lunar" suppressHydrationWarning>
+          {ans.weekday} · {ans.lunarText}
+        </div>
+        <div className="days" suppressHydrationWarning>
+          {t.daysPrefix} <span data-days ref={(el) => { cdRefs.current.days = el; }}>{ans.days}</span> {t.daysSuffix}
+        </div>
+      </div>
+      {/* The tool's one primary action: copy the whole answer. Solid accent. */}
+      <button
+        type="button"
+        className={`tool-cta${copied ? " ok" : ""}`}
+        onClick={copyAnswer}
+        aria-label={t.copyAnswerAria}
+        data-copy-answer
+      >
+        {copied ? t.copiedButton : t.copyAnswerButton}
+      </button>
+      <div
+        className="cd"
+        data-tool="xmas-countdown"
+        data-capability="xmas-countdown"
+        data-operation="text-transform"
+        data-state="ticking"
+        data-countdown
+        role="timer"
+        aria-label={t.countdownAria}
+        suppressHydrationWarning
+      >
+        <span className="grp">
+          <span className="num" data-cd data-cd-d suppressHydrationWarning ref={(el) => { cdRefs.current.d = el; }}>
+            {cd.days}
+          </span>
+          <span className="unit">{t.unitDays}</span>
+        </span>
+        <span className="sep" aria-hidden="true">
+          ·
+        </span>
+        <span className="grp">
+          <span className="num" data-cd data-cd-h suppressHydrationWarning ref={(el) => { cdRefs.current.h = el; }}>
+            {cd.hours}
+          </span>
+          <span className="unit">{t.unitHours}</span>
+        </span>
+        <span className="sep" aria-hidden="true">
+          ·
+        </span>
+        <span className="grp">
+          <span className="num" data-cd data-cd-m suppressHydrationWarning ref={(el) => { cdRefs.current.m = el; }}>
+            {cd.minutes}
+          </span>
+          <span className="unit">{t.unitMinutes}</span>
+        </span>
+        <span className="sep" aria-hidden="true">
+          ·
+        </span>
+        <span className="grp">
+          <span className="num" data-cd data-cd-s suppressHydrationWarning ref={(el) => { cdRefs.current.s = el; }}>
+            {cd.seconds}
+          </span>
+          <span className="unit">{t.unitSeconds}</span>
+        </span>
+      </div>
+    </div>
+  );
+}

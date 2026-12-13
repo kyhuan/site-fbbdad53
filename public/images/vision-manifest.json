@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T14:04:40.050Z",
+  "assets": {
+    "/images/christmas-apples-winter.png": {
+      "path": "/images/christmas-apples-winter.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#030b06",
+        "#86150b",
+        "#a92a14",
+        "#8c7465",
+        "#988877"
+      ],
+      "contentDescription": "A baby in a red velvet outfit with a large red bow headband holding a red apple, with wrapped gifts and apples in the background.",
+      "subjectTags": [
+        "baby",
+        "red apple",
+        "christmas",
+        "gifts",
+        "red outfit",
+        "portrait"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:04:40.050Z",
+      "sourceEtag": "e68072c828f759c79a9e270789b50789"
+    },
+    "/images/christmas-gifts-red.png": {
+      "path": "/images/christmas-gifts-red.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#010402",
+        "#33231b",
+        "#1d130a",
+        "#8c0001",
+        "#aa0704"
+      ],
+      "contentDescription": "Stack of gift boxes wrapped in red and patterned paper with red ribbons under a Christmas tree, with a nutcracker figure and blurred foreground bow.",
+      "subjectTags": [
+        "gifts",
+        "red ribbon",
+        "christmas",
+        "wrapping paper",
+        "nutcracker",
+        "holidays"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:04:40.050Z",
+      "sourceEtag": "e2842b4a0106268ca5abb907aa6b8ffc"
+    },
+    "/images/christmas-tree-lights.png": {
+      "path": "/images/christmas-tree-lights.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#262724",
+        "#151c1e",
+        "#594936",
+        "#3a362a",
+        "#191d21"
+      ],
+      "contentDescription": "Close-up of a decorated Christmas tree at night with colorful baubles, glittery ornaments and warm string lights; blurred background with bokeh.",
+      "subjectTags": [
+        "christmas tree",
+        "ornaments",
+        "string lights",
+        "night",
+        "bokeh",
+        "holidays"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:04:40.050Z",
+      "sourceEtag": "ba18c6da620b9a1a8770ae355687af47"
+    },
+    "/images/snowy-christmas-street.png": {
+      "path": "/images/snowy-christmas-street.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0d1115",
+        "#151619",
+        "#262425",
+        "#96776b",
+        "#575a5b"
+      ],
+      "contentDescription": "Snowy town street at night during snowfall, decorated with string lights and an illuminated snowflake ornament; lit buildings and traffic lights in the background.",
+      "subjectTags": [
+        "snow",
+        "street",
+        "christmas lights",
+        "night",
+        "winter",
+        "town"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:04:40.050Z",
+      "sourceEtag": "498e3b7a19395d81a6b9fb4e13954801"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T14:04:40.050Z"
+  }
+}

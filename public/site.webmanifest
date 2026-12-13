@@ -1,0 +1,16 @@
+{
+  "name": "圣诞节",
+  "short_name": "圣诞节",
+  "description": "打开即见2026年圣诞节：12月25日星期五，农历对照与距今天数实时倒计时，免注册免费。圣诞节的由来、习俗与可一键复制的圣诞祝福语都在同一页。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b3b2e",
+  "theme_color": "#0b3b2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

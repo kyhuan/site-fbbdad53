@@ -1,0 +1,74 @@
+// The 圣诞祝福语 guide: the reader lands to pick one blessing by audience
+// and copy it on the spot — so every group's copy body is followed directly
+// by its copyable blessing cards, FAQ after, then the way back to the tool.
+import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import Blessings from "../site/Blessings";
+import { InlineText, Body } from "../site/InlineText";
+import { uiStringsFor } from "../../lib/ui-strings";
+
+export default function BlessingsGuidePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language ?? "zh");
+  const sections = content.sections ?? [];
+  const cta = content.ctas?.[0];
+
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="wrap doc">
+        <article>
+          <h1>{content.h1}</h1>
+          {content.heroText ? (
+            <p className="doc-lede">
+              <InlineText text={content.heroText} />
+            </p>
+          ) : null}
+
+          {sections.map((section) => (
+            <section className="section" key={section.id} id={section.id}>
+              <div className="prose doc-body">
+                <h2 className="section-title">{section.title}</h2>
+                <Body text={section.body} />
+              </div>
+              {section.items && section.items.length > 0 ? (
+                <Blessings items={section.items} strings={t} />
+              ) : null}
+            </section>
+          ))}
+
+          {content.faq && content.faq.length > 0 ? (
+            <section className="section" id="s-faq">
+              <h2 className="section-title">{t.faqHeading}</h2>
+              <div className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <h3>{qa.question}</h3>
+                    <p>
+                      <InlineText text={qa.answer} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {/* The page ends on the site's own job — the next real route back to
+              the tool — the same closing section the other pages use. */}
+          <section className="section closing-section" aria-label={t.backToTool}>
+            <div className="closing">
+              <h2>{t.backToTool}</h2>
+              {cta ? (
+                <div className="action">
+                  <a className="btn-primary" href={cta.href}>
+                    {cta.label}
+                  </a>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        </article>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
