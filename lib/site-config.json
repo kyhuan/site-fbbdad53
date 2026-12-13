@@ -127,12 +127,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/shengdanzhufuyu/",
+      "contentKey": "shengdanzhufuyu",
+      "role": "guide",
+      "title": "圣诞祝福语大全：按对象精选，一键复制就能发",
+      "description": "按对象精选圣诞祝福语：给家人、朋友、同事与客户、恋人，含发朋友圈的短句与发送时机建议，每条标注适用场景，点一下即可复制发送。",
+      "index": true,
+      "navLabel": "圣诞祝福语",
+      "lastModified": "2026-12-13",
+      "canonical": "/shengdanzhufuyu/"
     }
   ],
   "nav": [
     {
       "label": "首页",
       "href": "/"
+    },
+    {
+      "label": "圣诞祝福语",
+      "href": "/shengdanzhufuyu/"
     }
   ],
   "navGroups": [],
@@ -886,6 +901,10 @@
         {
           "label": "首页·日期与倒计时",
           "href": "/"
+        },
+        {
+          "label": "圣诞祝福语大全",
+          "href": "/shengdanzhufuyu/"
         }
       ]
     },

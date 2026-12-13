@@ -118,7 +118,16 @@ function SectionContent({ section }: { section: PageSection }) {
         </figure>
       ) : null}
       {section.id === "date-answer" && section.table ? <TableBlock table={section.table} /> : null}
-      {section.id === "blessings-preview" && section.items ? <Blessings items={section.items} strings={uiStringsFor("zh")} /> : null}
+      {section.id === "blessings-preview" && section.items ? (
+        <>
+          <Blessings items={section.items} strings={uiStringsFor("zh")} />
+          <p>
+            <a className="src-link" href="/shengdanzhufuyu/">
+              更多按对象分类的圣诞祝福语（家人、朋友、同事客户、恋人、朋友圈短句），每条点一下就能复制 → 圣诞祝福语大全
+            </a>
+          </p>
+        </>
+      ) : null}
     </>
   );
 }
