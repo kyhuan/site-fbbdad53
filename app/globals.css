@@ -21,8 +21,8 @@
   --secondary-line: rgba(232, 180, 74, 0.45);
   --radius: 14px;
   --radius-control: 10px;
-  --measure: 46em; /* the one reading measure site-wide: ~46 汉字每行, inside the 45-90 line length */
-  --wrap: 1160px;
+  --measure: 72em; /* the one reading measure site-wide: ~72 汉字每行, inside the 45-75 line length */
+  --wrap: 1280px;
   --font-display: "ZCOOL XiaoWei", "Noto Serif SC", serif;
   --font-text: "Noto Sans SC", system-ui, sans-serif;
   --space-section: 72px;
@@ -257,9 +257,9 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   background: var(--surface); border-radius: var(--radius); padding: 40px;
   display: grid; gap: 12px; justify-items: start;
 }
-@media (min-width: 360px) and (max-width: 1239px) { .closing-section > .closing { margin: 0 -24px; padding: 24px; border-radius: 0; } }
+@media (min-width: 360px) and (max-width: 1311px) { .closing-section > .closing { margin: 0 -24px; padding: 24px; border-radius: 0; } }
 @media (max-width: 359px) { .closing-section > .closing { padding: 20px; } }
-@media (min-width: 1240px) { .closing-section > .closing { margin: 0 -40px; } }
+@media (min-width: 1312px) { .closing-section > .closing { margin: 0 -40px; } }
 .closing h2 { font-size: var(--type-heading); }
 .closing-compact { padding: 20px 40px; justify-items: center; }
 .closing p { margin: 0; color: var(--text-muted); max-width: var(--measure); }
