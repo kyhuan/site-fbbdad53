@@ -194,6 +194,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .doc { padding: 48px 0 64px; }
 .doc h1 { font-size: var(--type-title); margin-bottom: 12px; }
 .doc .doc-lede { color: var(--text-muted); max-width: 62ch; margin-bottom: 8px; }
+.doc .doc-updated { color: var(--text-muted); font-size: 14px; margin: 0 0 32px; }
 .doc .section h2 { font-size: var(--type-heading); }
 .doc-points { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 72ch; }
 .doc-points li { line-height: 1.7; }

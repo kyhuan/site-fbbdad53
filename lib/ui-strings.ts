@@ -43,6 +43,10 @@ const primary = {
   formTitle: "给我们留言",
   faqHeading: "常见问题",
   backToTool: "回到日期与倒计时",
+  lastUpdated: "最后更新：",
+  blessingsClosingTitle: "祝福选好，把日子算准",
+  blessingsClosingLine: "挑定要发的那条之后，回首页看一眼今年圣诞节的日期、星期与逐秒倒计时，日子对上了再发出去，祝福才赶上时节。",
+  contactClosingTitle: "留言之外，日期随时可查",
   navLabel: "主导航",
   footerNote: "",
 } satisfies Record<string, string>;

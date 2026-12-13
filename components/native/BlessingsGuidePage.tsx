@@ -23,6 +23,14 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
               <InlineText text={content.heroText} />
             </p>
           ) : null}
+          {route.lastModified ? (
+            <p className="doc-updated">
+              <time dateTime={route.lastModified.slice(0, 10)}>
+                {t.lastUpdated}
+                {route.lastModified.slice(0, 10)}
+              </time>
+            </p>
+          ) : null}
 
           {sections.map((section) => (
             <section className="section" key={section.id} id={section.id}>
@@ -52,11 +60,12 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
             </section>
           ) : null}
 
-          {/* The page ends on the site's own job — the next real route back to
-              the tool — the same closing section the other pages use. */}
-          <section className="section closing-section" aria-label={t.backToTool}>
+          {/* The page ends on its own job: the blessings chosen, the tool that
+              dates them — its own closing, not the other pages'. */}
+          <section className="section closing-section" aria-label={t.blessingsClosingTitle}>
             <div className="closing">
-              <h2>{t.backToTool}</h2>
+              <h2>{t.blessingsClosingTitle}</h2>
+              <p>{t.blessingsClosingLine}</p>
               {cta ? (
                 <div className="action">
                   <a className="btn-primary" href={cta.href}>

@@ -341,7 +341,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     title: pageTitle,
     h1: content.h1,
     url: canonical,
-    date: lastChecked,
+    date: lastChecked ?? route.lastModified ?? null,
     author: config.brandName || null,
     homeUrl,
     pageType: routePageType(route),
