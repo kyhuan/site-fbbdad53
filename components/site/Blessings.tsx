@@ -26,8 +26,10 @@ export default function Blessings({ items, strings: t }: { items: Item[]; string
     <div className="bless">
       {items.map((item, i) => (
         <div className="bless-card" key={item.title} data-blessing={item.title}>
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
+          <div className="bless-text">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
           <button
             type="button"
             className={`copy-btn${copied === i ? " ok" : ""}`}
