@@ -2,7 +2,8 @@
 // then the page's sections in the approved order, FAQ, and a closing
 // that returns to the tool.
 import type { NativeRouteProps } from "./registry";
-import type { PageSection, PageTable } from "../../lib/content";
+import type { PageSection } from "../../lib/content";
+import TableBlock from "../site/TableBlock";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import XmasTool from "../site/XmasTool";
 import Blessings from "../site/Blessings";
@@ -23,60 +24,6 @@ const FIGURES: Record<string, { src: string; alt: string; caption: string }> = {
     caption: "雪夜里的街道灯饰：圣诞节前后的城市街景。",
   },
 };
-
-function TableBlock({ table }: { table: PageTable }) {
-  const checked = table.lastCheckedAt ? table.lastCheckedAt.slice(0, 10) : null;
-  return (
-    <div className="table-wrap">
-      <table className="ss-table">
-        {table.caption ? (
-          <caption>
-            {table.caption}
-            {checked ? (
-              <>
-                （<time dateTime={checked}>核对于 {checked}</time>）
-              </>
-            ) : null}
-          </caption>
-        ) : null}
-        <thead>
-          <tr>
-            {table.columns.map((c) => (
-              <th key={c} scope="col">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row, i) => (
-            <tr key={i}>
-              {row.cells.map((cell, j) => (
-                <td key={j}>
-                  <InlineText text={cell} />
-                  {j === row.cells.length - 1 && row.sourceUrl ? (
-                    <>
-                      {" "}
-                      <a
-                        className="src-link"
-                        href={row.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={row.sourceLabel ?? "万年历来源"}
-                      >
-                        {row.sourceLabel ?? "万年历来源"}
-                      </a>
-                    </>
-                  ) : null}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 function SectionContent({ section }: { section: PageSection }) {
   return (
@@ -148,7 +95,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="wrap">
           {/* First screen: headline + answer card + countdown, the tool itself. */}
           <section className="hero" id="tool">
-            <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: "url(/images/christmas-apples-winter.png)" }} />
             <div className="hero-copy">
               <h1>{content.h1}</h1>
             </div>
