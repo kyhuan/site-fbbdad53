@@ -117,6 +117,15 @@ function SectionContent({ section }: { section: PageSection }) {
           <figcaption>{FIGURES[section.id].caption}</figcaption>
         </figure>
       ) : null}
+      {/* Where the home answers 由来 in brief, hand the reader to the
+          deep timeline page that carries this search need. */}
+      {section.id === "origin" ? (
+        <p>
+          <a className="src-link" href="/shengdanjie-youlai/">
+            这条线从起源、12月25日的来历到圣诞老人与圣诞树，再到传入中国，逐段讲清、关键处标明来源 → 圣诞节的由来全文
+          </a>
+        </p>
+      ) : null}
       {section.id === "date-answer" && section.table ? <TableBlock table={section.table} /> : null}
       {section.id === "blessings-preview" && section.items ? (
         <>

@@ -138,6 +138,17 @@
       "navLabel": "圣诞祝福语",
       "lastModified": "2026-12-13",
       "canonical": "/shengdanzhufuyu/"
+    },
+    {
+      "path": "/shengdanjie-youlai/",
+      "contentKey": "shengdanjie-youlai",
+      "role": "article",
+      "title": "圣诞节的由来：起源、12月25日的来历与习俗时间线",
+      "description": "一篇讲清圣诞节的起源：为什么定在12月25日、圣诞老人与圣诞树的来历、圣诞节怎么到中国，关键处标明来源，并随时查今年圣诞日期与倒计时。",
+      "index": true,
+      "navLabel": "圣诞节的由来",
+      "lastModified": "2026-12-13",
+      "canonical": "/shengdanjie-youlai/"
     }
   ],
   "nav": [
@@ -148,6 +159,10 @@
     {
       "label": "圣诞祝福语",
       "href": "/shengdanzhufuyu/"
+    },
+    {
+      "label": "圣诞节的由来",
+      "href": "/shengdanjie-youlai/"
     }
   ],
   "navGroups": [],
