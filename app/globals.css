@@ -118,7 +118,7 @@ a:hover { color: #F5F1E6; }
   /* accent-deep, not accent: the big red card must not outweigh the copy
      button (prominence = area x (contrast - 1)); white keeps AA on it. */
   background: var(--accent-deep); color: #FFFFFF; border-radius: var(--radius);
-  padding: 32px; box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  padding: 32px;
   animation: seal .5s cubic-bezier(.3, 0, .2, 1);
 }
 @keyframes seal { from { transform: scale(.96); opacity: .6; } to { transform: scale(1); opacity: 1; } }
