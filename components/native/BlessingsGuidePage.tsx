@@ -8,6 +8,16 @@ import { InlineText, Body } from "../site/InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
 import TableBlock from "../site/TableBlock";
 
+// The five blessing groups don't share one layout: adjacent sections differ,
+// so the page keeps rhythm (cards / two columns / open list / chips).
+const BLESS_VARIANTS: Record<string, string | undefined> = {
+  jiaren: undefined, // 基线：单列卡片
+  pengyou: "2col", // 双列卡片，与「家人」区分
+  "tongshi-kehu": "open", // 开放列表，与「朋友」区分
+  lianren: "2col", // 双列卡片，与「同事客户」区分
+  pengyouquan: "chips", // 短句适合胶囊排法
+};
+
 export default function BlessingsGuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "zh");
   const sections = content.sections ?? [];
@@ -41,7 +51,7 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
                 {section.table ? <TableBlock table={section.table} /> : null}
               </div>
               {section.items && section.items.length > 0 ? (
-                <Blessings items={section.items} strings={t} />
+                <Blessings items={section.items} strings={t} variant={BLESS_VARIANTS[section.id]} />
               ) : null}
             </section>
           ))}

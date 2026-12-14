@@ -8,7 +8,16 @@ import { attemptId, reportToolJob, track } from "../../lib/events";
 
 type Item = { title: string; body: string };
 
-export default function Blessings({ items, strings: t }: { items: Item[]; strings: UiStrings }) {
+export default function Blessings({
+  items,
+  strings: t,
+  variant,
+}: {
+  items: Item[];
+  strings: UiStrings;
+  /** Layout variant: "2col" | "open" | "chips" — undefined keeps the single-column card list. */
+  variant?: string;
+}) {
   const [copied, setCopied] = useState<number | null>(null);
   const attempt = useRef(attemptId());
 
@@ -23,7 +32,7 @@ export default function Blessings({ items, strings: t }: { items: Item[]; string
   }
 
   return (
-    <div className="bless">
+    <div className={`bless${variant ? ` bless-${variant}` : ""}`}>
       {items.map((item, i) => (
         <div className="bless-card" key={item.title} data-blessing={item.title}>
           <div className="bless-text">
