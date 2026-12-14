@@ -205,18 +205,17 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   background: transparent; border-radius: 0; padding: 4px 0 4px 20px;
   border-left: 3px solid var(--accent-line);
 }
-.bless-quote { gap: 0; max-width: 720px; margin-left: auto; margin-right: auto; }
+.bless-quote { gap: 28px; max-width: 720px; margin-left: auto; margin-right: auto; }
 .bless-quote .bless-card {
   display: block; background: transparent; border-radius: 0; padding: 24px 24px 26px;
   text-align: center;
 }
-.bless-quote .bless-card + .bless-card { border-top: 1px solid var(--line); }
 .bless-quote .bless-text { display: block; }
 .bless-quote .bless-text h3 {
   margin: 0 0 10px; font-family: var(--font-text); font-size: 13px; font-weight: 400;
   letter-spacing: 0.12em; color: var(--text-faint);
 }
-.bless-quote .bless-text p { font-family: var(--font-display); font-size: 19px; line-height: 1.75; color: var(--text); }
+.bless-quote .bless-text p { font-family: var(--font-display); font-size: 19px; line-height: 1.75; color: var(--text); text-wrap: balance; }
 .bless-quote .copy-btn { display: block; margin: 16px auto 0; }
 .bless-chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .bless-chips .bless-card { border-radius: 28px; padding: 10px 12px 10px 22px; gap: 16px; align-items: center; }
@@ -234,7 +233,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 /* Legal / content pages */
 .doc { padding: 48px 0 64px; }
 .doc h1 { font-size: var(--type-title); margin-bottom: 12px; }
-.doc .doc-lede { color: var(--text-muted); max-width: 880px; margin-bottom: 8px; text-wrap: balance; }
+.doc .doc-lede { color: var(--text-muted); max-width: 880px; margin-bottom: 8px; text-wrap: pretty; }
 .doc .doc-updated { color: var(--text-muted); font-size: 14px; margin: 0 0 32px; }
 .doc .section h2 { font-size: var(--type-heading); }
 .doc-points { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: var(--measure); }
