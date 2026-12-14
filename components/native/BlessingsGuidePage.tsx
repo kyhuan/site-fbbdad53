@@ -14,7 +14,7 @@ const BLESS_VARIANTS: Record<string, string | undefined> = {
   jiaren: undefined, // 基线：单列卡片
   pengyou: "2col", // 双列卡片，与「家人」区分
   "tongshi-kehu": "open", // 开放列表，与「朋友」区分
-  lianren: "2col", // 双列卡片，与「同事客户」区分
+  lianren: "quote", // 居中引文排法，与「同事客户」的开放列表区分
   pengyouquan: "chips", // 短句适合胶囊排法
 };
 

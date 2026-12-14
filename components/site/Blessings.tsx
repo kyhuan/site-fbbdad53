@@ -15,7 +15,7 @@ export default function Blessings({
 }: {
   items: Item[];
   strings: UiStrings;
-  /** Layout variant: "2col" | "open" | "chips" — undefined keeps the single-column card list. */
+  /** Layout variant: "2col" | "open" | "quote" | "chips" — undefined keeps the single-column card list. */
   variant?: string;
 }) {
   const [copied, setCopied] = useState<number | null>(null);
