@@ -62,6 +62,15 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
             </section>
           ) : null}
 
+          {/* End of page content: where the festival itself comes from —
+              the deep timeline page carries this need in full. */}
+          <section className="section" id="youlai-pointer" aria-label="圣诞节的由来">
+            <p>
+              <a className="src-link" href="/shengdanjie-youlai/">圣诞节的由来</a>
+              ——为什么定在12月25日、圣诞老人与圣诞树从哪里来，这条线逐段讲清、关键处标明来源。
+            </p>
+          </section>
+
           {/* The page ends on its own job: the blessings chosen, the tool that
               dates them — its own closing, not the other pages'. */}
           <section className="section closing-section" aria-label={t.blessingsClosingTitle}>
