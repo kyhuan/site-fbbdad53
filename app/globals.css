@@ -124,9 +124,12 @@ a:hover { color: #F5F1E6; }
 @keyframes seal { from { transform: scale(.96); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 .seal-card .stamp { display: flex; align-items: center; gap: 16px; }
 /* The tool's one primary action: copy the whole answer. Solid cream fill —
-   the strongest block in the tool, above the seal card's quiet red. */
+   the strongest block in the tool, above the seal card's quiet red.
+   Button-shaped (its own text width), never the tool's full width: on a
+   1440px screen the tool is ~1190px wide and a full-width control reads
+   as a banner, not a button. Small screens keep the full-width tap target. */
 .tool-cta {
-  margin-top: 18px; width: 100%; min-height: 52px; padding: 12px 20px; border-radius: var(--radius-control);
+  margin-top: 18px; min-height: 52px; padding: 12px 48px; border-radius: var(--radius-control);
   border: none; background: var(--text); color: var(--background);
   font: inherit; font-size: 17px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
   transition: background .15s ease, transform .1s ease;
@@ -281,7 +284,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   .seal-card .stamp { flex-wrap: wrap; }
   .seal-card .stamp .year { flex: 1; min-width: 0; white-space: nowrap; }
   .tool-box { padding: 14px; }
-  .tool-cta { min-height: 52px; }
+  .tool-cta { width: 100%; min-height: 52px; }
   .seal-card .date { font-size: 34px; }
   .cd .num { font-size: 30px; }
   .cols, .cols.flip { grid-template-columns: 1fr; gap: 24px; }
