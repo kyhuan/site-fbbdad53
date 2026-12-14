@@ -10,21 +10,6 @@ import Blessings from "../site/Blessings";
 import { InlineText, Body } from "../site/InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-// Figures the approved drawing pairs with the sections (real photos of the
-// site's own image set; each caption states what is in the frame).
-const FIGURES: Record<string, { src: string; alt: string; caption: string }> = {
-  origin: {
-    src: "/images/christmas-tree-lights.png",
-    alt: "挂满暖色灯串的圣诞树",
-    caption: "挂满暖色灯串的圣诞树：12月25日前后，家里和街头最常见的圣诞景象。",
-  },
-  customs: {
-    src: "/images/snowy-christmas-street.png",
-    alt: "雪夜里有灯饰的街道",
-    caption: "雪夜里的街道灯饰：圣诞节前后的城市街景。",
-  },
-};
-
 function SectionContent({ section }: { section: PageSection }) {
   return (
     <>
@@ -53,18 +38,19 @@ function SectionContent({ section }: { section: PageSection }) {
           </ul>
         ) : null}
       </div>
-      {FIGURES[section.id] ? (
-        <figure>
-          <img src={FIGURES[section.id].src} alt={FIGURES[section.id].alt} loading="lazy" />
-          <figcaption>{FIGURES[section.id].caption}</figcaption>
-        </figure>
-      ) : null}
-      {/* Where the home answers 由来 in brief, hand the reader to the
-          deep timeline page that carries this search need. */}
+      {/* Where the home answers 由来 or 习俗 in one sentence, hand the reader
+          to the deep page that carries both searches in full. */}
       {section.id === "origin" ? (
         <p>
           <a className="src-link" href="/shengdanjie-youlai/">
-            这条线从起源、12月25日的来历到圣诞老人与圣诞树，再到传入中国，逐段讲清、关键处标明来源 → 圣诞节的由来全文
+            → 圣诞节的由来全文
+          </a>
+        </p>
+      ) : null}
+      {section.id === "customs" ? (
+        <p>
+          <a className="src-link" href="/shengdanjie-youlai/">
+            → 圣诞节的由来与习俗全文
           </a>
         </p>
       ) : null}
@@ -109,7 +95,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </section>
 
           {sections.map((section) => (
-            <section className={`section${section.id === "customs" ? " cols flip" : section.id === "date-answer" || section.id === "origin" ? " cols" : ""}`} key={section.id} id={section.id}>
+            <section className={`section${section.id === "date-answer" ? " cols" : ""}`} key={section.id} id={section.id}>
               <SectionContent section={section} />
             </section>
           ))}
