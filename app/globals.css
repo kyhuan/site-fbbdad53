@@ -238,7 +238,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .doc .section h2 { font-size: var(--type-heading); }
 .doc-points { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: var(--measure); }
 .doc-points li { line-height: 1.7; }
-.doc-points strong { font-family: var(--font-display); font-weight: 500; color: var(--secondary); font-size: inherit; }
+.doc-points strong { display: block; margin-bottom: 2px; font-family: var(--font-display); font-weight: 500; color: var(--secondary); font-size: inherit; }
 .doc-points li, .doc-points li > * { color: var(--text-muted); }
 .doc-body { max-width: var(--measure); color: var(--text-muted); }
 .doc-body p { max-width: var(--measure); }
