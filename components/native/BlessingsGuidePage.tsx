@@ -4,7 +4,7 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import Blessings from "../site/Blessings";
-import { InlineText, Body } from "../site/InlineText";
+import { Body } from "../site/InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
 import TableBlock from "../site/TableBlock";
 
@@ -30,9 +30,9 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
         <article>
           <h1>{content.h1}</h1>
           {content.heroText ? (
-            <p className="doc-lede">
-              <InlineText text={content.heroText} />
-            </p>
+            <div className="doc-lede">
+              <Body text={content.heroText} />
+            </div>
           ) : null}
           {route.lastModified ? (
             <p className="doc-updated">
@@ -63,9 +63,7 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
                 {content.faq.map((qa) => (
                   <div key={qa.question}>
                     <h3>{qa.question}</h3>
-                    <p>
-                      <InlineText text={qa.answer} />
-                    </p>
+                    <Body text={qa.answer} />
                   </div>
                 ))}
               </div>
