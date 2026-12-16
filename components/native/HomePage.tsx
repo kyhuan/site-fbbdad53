@@ -8,6 +8,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import XmasTool from "../site/XmasTool";
 import Blessings from "../site/Blessings";
 import { InlineText, Body } from "../site/InlineText";
+
 import { uiStringsFor } from "../../lib/ui-strings";
 
 function SectionContent({ section }: { section: PageSection }) {
@@ -88,9 +89,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <XmasTool strings={t} />
             </div>
             {content.heroText ? (
-              <p className="lede">
-                <InlineText text={content.heroText} />
-              </p>
+              <div className="lede">
+                <Body text={content.heroText} />
+              </div>
             ) : null}
           </section>
 
