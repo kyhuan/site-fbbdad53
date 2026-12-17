@@ -118,26 +118,9 @@ export default function OriginGuidePage({ route, content, config }: NativeRouteP
             </p>
           ) : null}
 
-          {/* The page's 常见问题 live inside「关于圣诞老人的常见问题」—
-              the frozen_copy_cut ruling keeps every question and answer
-              (content.faq untouched) while the bare footer section goes. */}
           {sections.map((section) => (
             <section className="section" key={section.id} id={section.id}>
               <SectionContent section={section} />
-              {section.id === "shengdanlaoren" &&
-              content.faq &&
-              content.faq.length > 0 ? (
-                <div className="faq-list">
-                  {content.faq.map((qa) => (
-                    <div key={qa.question}>
-                      <h3>{qa.question}</h3>
-                      <p>
-                        <InlineText text={qa.answer} />
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
             </section>
           ))}
 
