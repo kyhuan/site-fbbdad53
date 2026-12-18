@@ -78,6 +78,17 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
             </section>
           ))}
 
+          {/* The festival behind the number: the deep timeline page carries
+              the origin this page only counts down to. Content sections sit
+              before the questions, so the FAQ comes late and the page ends
+              back at the tool. */}
+          <section className="section" id="youlai-pointer" aria-label="圣诞节的由来">
+            <p>
+              <a className="src-link" href="/shengdanjie-youlai/">圣诞节的由来</a>
+              ——为什么定在12月25日、圣诞老人与圣诞树从哪里来，这条线逐段讲清、关键处标明来源。
+            </p>
+          </section>
+
           {/* The 2027 question as its own named section, not a generic FAQ
               shell: the only question the page answers after the tool is
               about next year's countdown, so it gets the section title. */}
@@ -94,15 +105,6 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
               </div>
             </section>
           ) : null}
-
-          {/* The festival behind the number: the deep timeline page carries
-              the origin this page only counts down to. */}
-          <section className="section" id="youlai-pointer" aria-label="圣诞节的由来">
-            <p>
-              <a className="src-link" href="/shengdanjie-youlai/">圣诞节的由来</a>
-              ——为什么定在12月25日、圣诞老人与圣诞树从哪里来，这条线逐段讲清、关键处标明来源。
-            </p>
-          </section>
 
           {/* The page ends on its own job: copy the answer card, then pick a
               blessing to send with it — the copy's own two calls. */}

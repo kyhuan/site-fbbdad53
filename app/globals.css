@@ -287,7 +287,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 }
 @media (min-width: 360px) and (max-width: 1311px) { .closing-section > .closing { margin: 0 -24px; padding: 24px; border-radius: 0; } }
 @media (max-width: 359px) { .closing-section > .closing { padding: 20px; } }
-@media (min-width: 1312px) { .closing-section > .closing { margin: 0 -40px; } }
+@media (min-width: 1312px) { .closing-section > .closing { margin: 0; } }
 .closing h2 { font-size: var(--type-heading); }
 .closing-compact { padding: 20px 40px; justify-items: center; }
 .closing p { margin: 0; color: var(--text-muted); max-width: var(--measure); }
