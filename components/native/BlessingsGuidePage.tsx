@@ -79,6 +79,9 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
             </p>
           </section>
 
+          {/* The number itself: the countdown page carries the days/hours/
+              minutes/seconds task that dates every blessing sent. */}
+
           {/* The page ends on its own job: the blessings chosen, the tool that
               dates them — its own closing, not the other pages'. */}
           <section className="section closing-section" aria-label={t.blessingsClosingTitle}>

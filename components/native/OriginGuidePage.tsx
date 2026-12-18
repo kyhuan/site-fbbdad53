@@ -124,6 +124,9 @@ export default function OriginGuidePage({ route, content, config }: NativeRouteP
             </section>
           ))}
 
+          {/* The number itself: the countdown page carries the days/hours/
+              minutes/seconds task this article only answers in prose. */}
+
           {/* The page ends on the site's own job — back to the home tool's
               answer card and countdown — with the neighbour guide as the
               quiet second path. */}
