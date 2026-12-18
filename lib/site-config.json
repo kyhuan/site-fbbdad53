@@ -149,12 +149,27 @@
       "navLabel": "圣诞节的由来",
       "lastModified": "2026-12-13",
       "canonical": "/shengdanjie-youlai/"
+    },
+    {
+      "path": "/shengdanjie-daojishi/",
+      "contentKey": "shengdanjie-daojishi",
+      "role": "tool_variant",
+      "title": "圣诞节倒计时｜距2026年12月25日还有几天，逐秒更新",
+      "description": "想知道圣诞节还有几天？本页用你设备的本地时间逐秒计算距离2026年12月25日（星期五，农历十一月十七）的天、时、分、秒，无需手动刷新；12月26日起自动切换为2027年圣诞节倒计时，答案卡可整段复制直接发送。",
+      "index": true,
+      "navLabel": "倒计时",
+      "lastModified": "2026-12-18",
+      "canonical": "/shengdanjie-daojishi/"
     }
   ],
   "nav": [
     {
       "label": "首页",
       "href": "/"
+    },
+    {
+      "label": "倒计时",
+      "href": "/shengdanjie-daojishi/"
     },
     {
       "label": "圣诞祝福语",
