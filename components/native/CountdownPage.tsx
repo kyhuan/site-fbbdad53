@@ -42,24 +42,26 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="wrap doc">
         <article>
+          {/* The tool is the first screen: title, then the live countdown.
+              The lede explains what it does — under the tool, not above it. */}
           <h1>{content.h1}</h1>
-          {content.heroText ? (
-            <p className="doc-lede">
-              <InlineText text={content.heroText} />
-            </p>
-          ) : null}
-          {route.lastModified ? (
-            <p className="doc-updated">
-              <time dateTime={route.lastModified.slice(0, 10)}>
-                {t.lastUpdated}
-                {route.lastModified.slice(0, 10)}
-              </time>
-            </p>
-          ) : null}
 
           {toolSection ? (
             <section className="section" id={toolSection.id}>
               <CountdownTool strings={t} />
+              {content.heroText ? (
+                <p className="doc-lede">
+                  <InlineText text={content.heroText} />
+                </p>
+              ) : null}
+              {route.lastModified ? (
+                <p className="doc-updated">
+                  <time dateTime={route.lastModified.slice(0, 10)}>
+                    {t.lastUpdated}
+                    {route.lastModified.slice(0, 10)}
+                  </time>
+                </p>
+              ) : null}
               <div className="prose doc-body">
                 <h2 className="section-title">{toolSection.title}</h2>
                 <Body text={toolSection.body} />
