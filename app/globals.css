@@ -109,12 +109,10 @@ a:hover { color: #F5F1E6; }
 .hero-tool { grid-area: tool; }
 .hero .lede { grid-area: lede; max-width: 880px; color: var(--text-muted); margin: 0; align-self: start; text-wrap: balance; }
 
-/* One visible boundary around the whole tool (card + CTA + countdown):
-   without it the controls read as loose blocks on the page, phone worst. */
-.tool-box {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 20px;
-}
+/* One card per tool: the seal card is the tool's card. The box around it is
+   a plain wrapper — no fill, border or radius of its own — so the result and
+   the countdown rows never read as cards stacked inside a card. */
+.tool-box { padding: 0; }
 .seal-card {
   /* accent-deep, not accent: the big red card must not outweigh the copy
      button (prominence = area x (contrast - 1)); white keeps AA on it. */
@@ -149,9 +147,11 @@ a:hover { color: #F5F1E6; }
 .seal-card .lunar { font-size: 19px; }
 .seal-card .days { margin-top: 14px; font-size: 22px; font-family: var(--font-display); }
 
+/* A plain ticking strip, not a boxed panel: the numbers sit directly on the
+   page, under the one card above them. */
 .cd {
-  margin-top: 24px; border: 2px solid var(--secondary); border-radius: 12px; padding: 14px 18px;
-  display: flex; align-items: baseline; gap: 14px; background: rgba(11, 59, 46, .25);
+  margin-top: 24px;
+  display: flex; align-items: baseline; gap: 14px;
   flex-wrap: wrap;
 }
 .cd .num { font-family: var(--font-display); font-size: 40px; color: var(--secondary); font-variant-numeric: tabular-nums; line-height: 1; }
@@ -308,7 +308,7 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   .seal-card { padding: 28px; }
   .seal-card .stamp { flex-wrap: wrap; }
   .seal-card .stamp .year { flex: 1; min-width: 0; white-space: nowrap; }
-  .tool-box { padding: 14px; }
+  .tool-box { padding: 0; }
   .tool-cta { width: 100%; min-height: 52px; }
   .seal-card .date { font-size: 34px; }
   .cd .num { font-size: 30px; }
