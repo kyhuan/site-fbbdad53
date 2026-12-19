@@ -95,7 +95,7 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
           {faq.length > 0 ? (
             <section className="section" id="nian2027">
               <div className="prose doc-body">
-                <h2 className="section-title">2027年倒计时：星期与农历何时公布</h2>
+                <h2 className="section-title">2027年圣诞节常见问答</h2>
                 {faq.map((qa) => (
                   <div key={qa.question}>
                     <h3>{qa.question}</h3>
