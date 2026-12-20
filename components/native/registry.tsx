@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import BlessingsGuidePage from "./BlessingsGuidePage";
 import OriginGuidePage from "./OriginGuidePage";
 import CountdownPage from "./CountdownPage";
+import DateGuidePage from "./DateGuidePage";
 import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/shengdanzhufuyu/": BlessingsGuidePage,
   "/shengdanjie-youlai/": OriginGuidePage,
   "/shengdanjie-daojishi/": CountdownPage,
+  "/shengdanjie-shi-jiyueji/": DateGuidePage,
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
