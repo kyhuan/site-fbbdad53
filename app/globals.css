@@ -221,6 +221,13 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .bless-chips .bless-card { border-radius: 28px; padding: 10px 12px 10px 22px; gap: 16px; align-items: center; }
 .bless-chips .bless-text { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .bless-chips .bless-text h3 { margin: 0; font-family: var(--font-text); font-size: 15px; color: var(--text-faint); }
+/* Equal-width card gallery: a guide section's items (the year-by-year
+   table, the variant questions) read as same-width cards, one per item —
+   the .bless-card look without the copy row. */
+.cards { display: grid; gap: 16px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.cards .bless-card { display: block; padding: 18px 20px; }
+.cards .bless-text h3 { font-size: 18px; margin: 0 0 8px; }
+.cards .bless-text p { font-size: 15px; }
 .copy-btn {
   flex: none; width: 76px; height: 44px; border-radius: var(--radius-control);
   border: none; background: var(--accent); color: var(--accent-ink); cursor: pointer; font-size: 13px;

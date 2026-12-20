@@ -160,6 +160,17 @@
       "navLabel": "倒计时",
       "lastModified": "2026-12-18",
       "canonical": "/shengdanjie-daojishi/"
+    },
+    {
+      "path": "/shengdanjie-shi-jiyueji/",
+      "contentKey": "shengdanjie-shi-jiyueji",
+      "role": "guide",
+      "title": "圣诞节是几月几日？2026年12月25日（逐年日期对照）",
+      "description": "2026年圣诞节是12月25日，星期五。逐年对照2026至2030年圣诞节的日期与星期几，说明平安夜是12月24日及其由来，提供实时倒计时入口，并解答圣诞节是哪一天、什么时候、几号等常见问法，答案与本站倒计时同源核对，打开即得准确结果。",
+      "index": true,
+      "navLabel": "圣诞节日期",
+      "lastModified": "2026-12-20",
+      "canonical": "/shengdanjie-shi-jiyueji/"
     }
   ],
   "nav": [
@@ -178,6 +189,10 @@
     {
       "label": "圣诞节的由来",
       "href": "/shengdanjie-youlai/"
+    },
+    {
+      "label": "圣诞节日期",
+      "href": "/shengdanjie-shi-jiyueji/"
     }
   ],
   "navGroups": [],
