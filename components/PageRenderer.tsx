@@ -127,6 +127,12 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
       if (mainEntity.length) {
         node.mainEntity = mainEntity;
         hasFaq = true;
+      } else if (Array.isArray(node.mainEntity) && node.mainEntity.length) {
+        // The page carries no content.faq array — its questions are rendered
+        // inside a section (e.g. 由来页的圣诞老人问答) and authored directly in
+        // content.schema. Those questions are visible on the page, so the
+        // schema stands as written; only a question-less FAQPage is stale.
+        hasFaq = true;
       } else {
         // No visible FAQ remains. Retain the page identity and other types,
         // but never leave the old hidden questions in the document.
