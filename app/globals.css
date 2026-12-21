@@ -94,8 +94,8 @@ a:hover { color: #F5F1E6; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; color: var(--text); text-decoration: none; }
 .brand:hover { color: var(--text); }
 .brand .seal-mark { width: 34px; height: 34px; flex: none; }
-.nav-links { margin-left: auto; display: flex; gap: 28px; }
-.nav-links a { text-decoration: none; font-size: 15px; color: var(--text-muted); padding: 6px 2px; }
+.nav-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 28px; }
+.nav-links a { text-decoration: none; font-size: 15px; color: var(--text-muted); padding: 6px 2px; white-space: nowrap; }
 .nav-links a:hover { color: var(--text); }
 .nav-links a[aria-current="page"] { color: var(--secondary); }
 
@@ -323,6 +323,8 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
   .bless { grid-template-columns: 1fr; }
   .faq-list { grid-template-columns: 1fr; }
   .site-footer .fcols { gap: 32px; }
+  .site-header .bar { flex-wrap: wrap; row-gap: 4px; }
+  .nav-links { margin-left: 0; width: 100%; gap: 2px 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
