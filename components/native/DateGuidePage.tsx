@@ -12,7 +12,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 // Sections whose items are a gallery (the year table, the variant questions)
 // render as equal-width cards; item bodies go through the same inline
 // renderer as every body string, so copy stays renderable as written.
-const CARD_SECTIONS = new Set(["zhunian-duizhao", "variants-answered"]);
+const CARD_SECTIONS = new Set(["zhunian-duizhao", "variants-answered", "ziji-hedui"]);
 
 function SectionContent({ section, cards }: { section: PageSection; cards: boolean }) {
   return (

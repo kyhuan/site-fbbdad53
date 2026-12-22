@@ -191,6 +191,63 @@
       "id": "shijian",
       "title": "什么时候发合适",
       "body": "两个常见时段，适合的内容不一样。\n\n平安夜当晚发「平安」主题的祝福：给家人长辈报平安、给恋人制造氛围，都在这个时段。\n\n圣诞节当天上午发「快乐」主题的祝福：工作群和客户的商务祝福放这时候，不打扰别人的晚上。别两个时段都发同一条——挑一条，发对时候，比发两条更像话。\n\n想确认具体日子和当天还剩几天，用[圣诞节倒计时](/shengdanjie-daojishi/)现算，逐秒更新到12月25日。\n\n给家人的圣诞祝福语大多落在「平安」上：平安夜即12月24日圣诞节的前夕，这一晚本来就是守候团聚的夜晚（见[平安夜 · 维基百科](https://zh.wikipedia.org/wiki/平安夜)）。"
+    },
+    {
+      "id": "yingwen",
+      "title": "圣诞祝福语英文版（附中文）",
+      "body": "经典的英文圣诞祝福语都是短句：短到一眼读完，又不失贺卡的仪式感，这正是「Merry Christmas」能用一百多年的原因。发给海外亲友可以整条直接用；发给国内的朋友，按页末 FAQ 说的，在中文祝福后面附一条英文，一条就有双语的心意。每条下面都附了中文翻译，先看懂再发；要最简短的，第一条圣诞加新年两句就齐了。",
+      "items": [
+        {
+          "title": "最经典 · 圣诞+新年",
+          "body": "Merry Christmas and a happy New Year!",
+          "note": "祝你圣诞快乐，新年幸福！"
+        },
+        {
+          "title": "欢乐一季 · 幸福一年",
+          "body": "Wishing you a season of joy and a year of happiness.",
+          "note": "愿你的节日充满欢乐，新的一年幸福美满。"
+        },
+        {
+          "title": "平安与爱 · 温馨",
+          "body": "May your Christmas be filled with peace and love.",
+          "note": "愿你的圣诞节充满平安与爱。"
+        },
+        {
+          "title": "节日问候 · 正式一点",
+          "body": "Season's greetings and best wishes for the New Year.",
+          "note": "献上节日的问候，并祝新年万事如意。"
+        },
+        {
+          "title": "圣诞暖意 · 平安喜悦",
+          "body": "May the spirit of Christmas bring you peace and gladness.",
+          "note": "愿圣诞的暖意带给你平安与喜悦。"
+        },
+        {
+          "title": "圣诞+兴旺 · 适合客户",
+          "body": "Wishing you a Merry Christmas and a prosperous New Year.",
+          "note": "祝你圣诞快乐，新年兴旺发达。"
+        },
+        {
+          "title": "阖家同乐 · 一条管全家",
+          "body": "Merry Christmas to you and your family!",
+          "note": "祝你和你的家人圣诞快乐！"
+        },
+        {
+          "title": "圣诞歌同款 · 耳熟",
+          "body": "We wish you a Merry Christmas.",
+          "note": "祝你圣诞快乐。（出自同名经典圣诞歌）"
+        },
+        {
+          "title": "心愿成真 · 适合许愿",
+          "body": "May all your Christmas wishes come true.",
+          "note": "愿你所有圣诞心愿都能成真。"
+        },
+        {
+          "title": "挂念远方 · 适合海外亲友",
+          "body": "Thinking of you this Christmas and wishing you happiness always.",
+          "note": "这个圣诞节想起你，愿你一直幸福。"
+        }
+      ]
     }
   ],
   "faq": [

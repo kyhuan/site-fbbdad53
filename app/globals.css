@@ -197,6 +197,9 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .bless-text { min-width: 0; }
 .bless-text h3 { font-weight: 500; font-size: 20px; margin: 0 0 10px; }
 .bless-text p { margin: 0; font-size: 16px; color: var(--text-muted); }
+/* One-line translation under a blessing body (the English group): quieter
+   than the body it explains, still its own line so the pair reads at a glance. */
+.bless-text .bless-note { margin-top: 4px; font-size: 14px; color: var(--text-faint); }
 /* The blessing page's five groups don't share one grid: neighbours differ
    (cards / two columns / open list / chips), so the page keeps its rhythm. */
 .bless-2col { grid-template-columns: 1fr 1fr; }
