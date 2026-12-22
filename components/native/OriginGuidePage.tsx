@@ -117,6 +117,14 @@ export default function OriginGuidePage({ route, content, config }: NativeRouteP
               <InlineText text={content.heroText} />
             </p>
           ) : null}
+          {route.lastModified ? (
+            <p className="doc-updated">
+              <time dateTime={route.lastModified.slice(0, 10)}>
+                {t.lastUpdated}
+                {route.lastModified.slice(0, 10)}
+              </time>
+            </p>
+          ) : null}
 
           {sections.map((section) => (
             <section className="section" key={section.id} id={section.id}>
