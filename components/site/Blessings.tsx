@@ -6,7 +6,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 import { copyText } from "./copyText";
 import { attemptId, reportToolJob, track } from "../../lib/events";
 
-type Item = { title: string; body: string };
+type Item = { title: string; body: string; /** optional one-line translation shown under the body, never copied */ note?: string };
 
 export default function Blessings({
   items,
@@ -38,6 +38,7 @@ export default function Blessings({
           <div className="bless-text">
             <h3>{item.title}</h3>
             <p>{item.body}</p>
+            {item.note ? <p className="bless-note">{item.note}</p> : null}
           </div>
           <button
             type="button"
