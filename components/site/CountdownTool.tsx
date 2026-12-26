@@ -6,7 +6,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { xmasAnswer, xmasTarget, countdownParts, type XmasAnswer } from "../../lib/xmas";
+import { xmasAnswer, xmasCardAnswer, xmasTarget, countdownParts, type XmasAnswer } from "../../lib/xmas";
 import type { UiStrings } from "../../lib/ui-strings";
 import { copyText } from "./copyText";
 import { attemptId, reportToolJob, track } from "../../lib/events";
@@ -21,7 +21,11 @@ function pinganyeTarget(now: Date): Date {
 }
 
 export default function CountdownTool({ strings: t }: { strings: UiStrings }) {
-  const [ans, setAns] = useState<XmasAnswer>(() => xmasAnswer(new Date()));
+  // The answer card is pinned to this calendar year (tool spec
+  // xmas-date-answer); the ticking rows roll to next Christmas from
+  // 12月26日 (tool spec xmas-countdown, 天数始终为正数).
+  const [ans, setAns] = useState<XmasAnswer>(() => xmasCardAnswer(new Date()));
+  const [cdMs, setCdMs] = useState(() => xmasAnswer(new Date()).ms);
   const [copied, setCopied] = useState(false);
   // One anonymous attempt id for this page-load attempt's events.
   const attempt = useRef(attemptId());
@@ -34,9 +38,11 @@ export default function CountdownTool({ strings: t }: { strings: UiStrings }) {
   useEffect(() => {
     const paint = () => {
       const now = new Date();
-      const a = xmasAnswer(now);
+      const a = xmasCardAnswer(now);
       setAns(a);
-      const c = countdownParts(a.ms);
+      const live = xmasAnswer(now);
+      setCdMs(live.ms);
+      const c = countdownParts(live.ms);
       const r = cdRefs.current;
       if (r.d) r.d.textContent = c.days;
       if (r.h) r.h.textContent = c.hours;
@@ -55,7 +61,7 @@ export default function CountdownTool({ strings: t }: { strings: UiStrings }) {
     return () => clearInterval(id);
   }, []);
 
-  const cd = countdownParts(ans.ms);
+  const cd = countdownParts(cdMs);
   const py = countdownParts(Math.max(0, pinganyeTarget(new Date()).getTime() - Date.now()));
 
   async function copyAnswer() {

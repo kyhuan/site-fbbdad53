@@ -26,10 +26,7 @@ function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-/** The full answer for the visitor's own clock. Lunar conversion uses
- * lunar-typescript, which covers every year a visitor can reach. */
-export function xmasAnswer(now: Date): XmasAnswer {
-  const target = xmasTarget(now);
+function buildAnswer(target: Date, now: Date): XmasAnswer {
   const year = target.getFullYear();
   const ms = Math.max(0, target.getTime() - now.getTime());
   const days = Math.max(0, Math.ceil(ms / 86400000));
@@ -52,6 +49,20 @@ export function xmasAnswer(now: Date): XmasAnswer {
     days,
     ms,
   };
+}
+
+/** The countdown's answer: Dec 25 of the current year, rolling to next
+ * year from Dec 26 00:00 (tool spec xmas-countdown: 天数始终为正数). */
+export function xmasAnswer(now: Date): XmasAnswer {
+  return buildAnswer(xmasTarget(now), now);
+}
+
+/** The answer card's fixed facts: this calendar year's Christmas (当年),
+ * per tool spec xmas-date-answer. It never rolls over — only the ticking
+ * row does, so the card always answers「当年12月25日是哪天」. Lunar
+ * conversion uses lunar-typescript, which covers every reachable year. */
+export function xmasCardAnswer(now: Date): XmasAnswer {
+  return buildAnswer(new Date(now.getFullYear(), 11, 25, 0, 0, 0, 0), now);
 }
 
 export type CountdownParts = { days: string; hours: string; minutes: string; seconds: string };
