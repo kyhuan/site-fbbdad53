@@ -171,6 +171,17 @@
       "navLabel": "圣诞节日期",
       "lastModified": "2026-12-20",
       "canonical": "/shengdanjie-shi-jiyueji/"
+    },
+    {
+      "path": "/yuandan-daojishi/",
+      "contentKey": "yuandan-daojishi",
+      "role": "tool_adjacent",
+      "title": "元旦倒计时｜元旦是几月几日与新年快乐祝福语",
+      "description": "元旦是每年1月1日。打开即见元旦日期答案卡与逐秒倒计时，附2027–2031年日期对照、新年快乐祝福语与跨年朋友圈文案，一键复制即发。",
+      "index": true,
+      "navLabel": "元旦倒计时",
+      "lastModified": "2026-12-26",
+      "canonical": "/yuandan-daojishi/"
     }
   ],
   "nav": [
@@ -181,6 +192,10 @@
     {
       "label": "倒计时",
       "href": "/shengdanjie-daojishi/"
+    },
+    {
+      "label": "元旦倒计时",
+      "href": "/yuandan-daojishi/"
     },
     {
       "label": "圣诞祝福语",
