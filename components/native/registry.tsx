@@ -10,6 +10,7 @@ import OriginGuidePage from "./OriginGuidePage";
 import CountdownPage from "./CountdownPage";
 import YuandanCountdownPage from "./YuandanCountdownPage";
 import DateGuidePage from "./DateGuidePage";
+import YearDetailPage from "./YearDetailPage";
 import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/shengdanjie-daojishi/": CountdownPage,
   "/yuandan-daojishi/": YuandanCountdownPage,
   "/shengdanjie-shi-jiyueji/": DateGuidePage,
+  "/2027-nian-shengdanjie/": YearDetailPage,
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,

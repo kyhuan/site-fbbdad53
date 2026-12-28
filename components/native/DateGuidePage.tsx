@@ -71,6 +71,16 @@ export default function DateGuidePage({ route, content, config }: NativeRoutePro
             </section>
           ))}
 
+          {/* The one year the table's rows don't answer in depth: the 2027
+              lookup has its own page — date, weekday and the days still left
+              for that year alone. */}
+          <section className="section" id="nian2027-detail" aria-label="2027年圣诞节">
+            <p>
+              <a className="src-link" href="/2027-nian-shengdanjie/">2027年圣诞节</a>
+              ——逐年表之外单独看这一年：12月25日星期六、平安夜12月24日星期五，距2027年12月25日还有几天也在这页实时现算。
+            </p>
+          </section>
+
           {faq.length > 0 ? (
             <section className="section" id="s-faq">
               <h2 className="section-title">{t.faqHeading}</h2>
