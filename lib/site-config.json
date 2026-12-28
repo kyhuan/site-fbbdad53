@@ -182,6 +182,17 @@
       "navLabel": "元旦倒计时",
       "lastModified": "2026-12-26",
       "canonical": "/yuandan-daojishi/"
+    },
+    {
+      "path": "/2027-nian-shengdanjie/",
+      "contentKey": "2027-nian-shengdanjie",
+      "role": "detail",
+      "title": "2027年圣诞节是几月几日？12月25日星期六倒计时",
+      "description": "2027年圣诞节是12月25日，星期六；平安夜是12月24日，星期五。页面按你打开的时刻实时计算距2027年圣诞还有几天，附与2026年圣诞的日期对照、逐年核对表入口和聚会、送礼的准备时间线，答案可核对。",
+      "index": true,
+      "navLabel": "2027年圣诞节",
+      "lastModified": "2026-12-28",
+      "canonical": "/2027-nian-shengdanjie/"
     }
   ],
   "nav": [
@@ -208,6 +219,10 @@
     {
       "label": "圣诞节日期",
       "href": "/shengdanjie-shi-jiyueji/"
+    },
+    {
+      "label": "2027年圣诞节",
+      "href": "/2027-nian-shengdanjie/"
     }
   ],
   "navGroups": [],
