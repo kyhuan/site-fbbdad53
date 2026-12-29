@@ -302,6 +302,8 @@ figcaption { font-size: 14px; color: var(--text-faint); margin-top: 10px; line-h
 .closing-compact { padding: 20px 40px; justify-items: center; }
 .closing p { margin: 0; color: var(--text-muted); max-width: var(--measure); }
 .closing .action { margin-top: 12px; }
+.closing .action.action-secondary { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.closing .action .src-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Footer */
 .site-footer { background: var(--surface); padding: 40px 0 56px; font-size: 14px; color: var(--text-faint); }

@@ -193,6 +193,17 @@
       "navLabel": "2027年圣诞节",
       "lastModified": "2026-12-28",
       "canonical": "/2027-nian-shengdanjie/"
+    },
+    {
+      "path": "/chunjie-daojishi/",
+      "contentKey": "chunjie-daojishi",
+      "role": "guide",
+      "title": "春节倒计时｜2027–2030年春节日期对照与新年祝福语",
+      "description": "距下一个春节还有几天、几时几分？页面按你设备的本地时间逐秒现算倒计时，无需刷新。下方附2027年2月6日至2030年2月3日的春节日期与生肖逐年对照表，一句话讲清春节和元旦的区别，并按家人、朋友、同事分组备好可一键复制的新年祝福语，常见问题一次答清。",
+      "index": true,
+      "navLabel": "春节倒计时",
+      "lastModified": "2026-12-29",
+      "canonical": "/chunjie-daojishi/"
     }
   ],
   "nav": [
@@ -207,6 +218,10 @@
     {
       "label": "元旦倒计时",
       "href": "/yuandan-daojishi/"
+    },
+    {
+      "label": "春节倒计时",
+      "href": "/chunjie-daojishi/"
     },
     {
       "label": "圣诞祝福语",
@@ -980,6 +995,10 @@
         {
           "label": "圣诞祝福语大全",
           "href": "/shengdanzhufuyu/"
+        },
+        {
+          "label": "春节倒计时",
+          "href": "/chunjie-daojishi/"
         }
       ]
     },
