@@ -91,6 +91,17 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
             </p>
           </section>
 
+          {/* The year the countdown will roll to on 12月26日: the 2027
+              lookup page gives that year's date, weekday and days left.
+              Content sections sit before the questions, so the FAQ comes
+              late and the page ends back at the tool. */}
+          <section className="section" id="nian2027-detail" aria-label="2027年圣诞节">
+            <p>
+              <a className="src-link" href="/2027-nian-shengdanjie/">2027年圣诞节</a>
+              ——12月26日起本页倒数的下一年：它的日期（12月25日星期六）、平安夜（12月24日星期五）与剩余天数单独成页。
+            </p>
+          </section>
+
           {/* The 2027 question as its own named section, not a generic FAQ
               shell: the only question the page answers after the tool is
               about next year's countdown, so it gets the section title. */}
@@ -107,15 +118,6 @@ export default function CountdownPage({ route, content, config }: NativeRoutePro
               </div>
             </section>
           ) : null}
-
-          {/* The year the countdown will roll to on 12月26日: the 2027
-              lookup page gives that year's date, weekday and days left. */}
-          <section className="section" id="nian2027-detail" aria-label="2027年圣诞节">
-            <p>
-              <a className="src-link" href="/2027-nian-shengdanjie/">2027年圣诞节</a>
-              ——12月26日起本页倒数的下一年：它的日期（12月25日星期六）、平安夜（12月24日星期五）与剩余天数单独成页。
-            </p>
-          </section>
 
           {/* The page ends on its own job: copy the answer card, then pick a
               blessing to send with it — the copy's own two calls. */}
