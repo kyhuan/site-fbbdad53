@@ -16,6 +16,10 @@
     {
       "label": "查圣诞节倒计时",
       "href": "/shengdanjie-daojishi/"
+    },
+    {
+      "label": "查春节倒计时",
+      "href": "/chunjie-daojishi/"
     }
   ],
   "sections": [
