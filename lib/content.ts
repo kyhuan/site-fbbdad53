@@ -73,6 +73,8 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
+  /** Small closing pointer section appended after the page's own sections. */
+  afterward?: { title: string; body: string };
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
@@ -196,6 +198,9 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
+    afterward: page.afterward
+      ? { title: sanitizeHeading(page.afterward.title), body: sanitizeProse(page.afterward.body) }
+      : undefined,
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
 }

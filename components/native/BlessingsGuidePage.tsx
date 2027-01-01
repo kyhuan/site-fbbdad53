@@ -97,6 +97,18 @@ export default function BlessingsGuidePage({ route, content, config }: NativeRou
               ) : null}
             </div>
           </section>
+
+          {/* The season doesn't end with Christmas: a short pointer to the
+              next two rounds of greetings (New Year's Day, then Spring
+              Festival), kept in the content file as `afterward`. */}
+          {content.afterward ? (
+            <section className="section" id="shengdan-guohou" aria-label={content.afterward.title}>
+              <div className="prose doc-body">
+                <h2 className="section-title">{content.afterward.title}</h2>
+                <Body text={content.afterward.body} />
+              </div>
+            </section>
+          ) : null}
         </article>
       </main>
       <SiteFooter config={config} />
