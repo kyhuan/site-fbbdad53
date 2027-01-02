@@ -64,6 +64,11 @@ function SectionContent({ section }: { section: PageSection }) {
               更多按对象分类的圣诞祝福语（家人、朋友、同事客户、恋人、朋友圈短句），每条点一下就能复制 → 圣诞祝福语大全
             </a>
           </p>
+          <p>
+            <a className="src-link" href="/chunjie-daojishi/">
+              下一个大节：春节倒计时
+            </a>
+          </p>
         </>
       ) : null}
     </>
